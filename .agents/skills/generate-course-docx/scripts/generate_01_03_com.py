@@ -55,6 +55,17 @@ try:
         ],
     )
     configure_section_book_layout(doc1.Sections(1), mode="cover")
+    doc1.Repaginate()
+    while doc1.ComputeStatistics(2) > 1:
+        deleted = False
+        for pi in range(doc1.Paragraphs.Count, 1, -1):
+            if doc1.Paragraphs(pi).Range.Text.strip() == "":
+                doc1.Paragraphs(pi).Range.Delete()
+                deleted = True
+                break
+        if not deleted:
+            break
+        doc1.Repaginate()
     dst1 = os.path.join(OUT_DIR, "01-CoverOut.docx")
     doc1.SaveAs2(dst1, FileFormat=WD_FORMAT_DOCX)
     doc1.Close(0)
@@ -75,6 +86,17 @@ try:
         ],
     )
     configure_section_book_layout(doc2.Sections(1), mode="cover")
+    doc2.Repaginate()
+    while doc2.ComputeStatistics(2) > 1:
+        deleted = False
+        for pi in range(doc2.Paragraphs.Count, 1, -1):
+            if doc2.Paragraphs(pi).Range.Text.strip() == "":
+                doc2.Paragraphs(pi).Range.Delete()
+                deleted = True
+                break
+        if not deleted:
+            break
+        doc2.Repaginate()
     dst2 = os.path.join(OUT_DIR, "02-CoverIn.docx")
     doc2.SaveAs2(dst2, FileFormat=WD_FORMAT_DOCX)
     doc2.Close(0)

@@ -44,20 +44,27 @@ def odd_advance(pages):
 
 
 # Calculate exact odd-page-aligned cumulative page numbers for main content (08..35)
-cur_page = 1
-chap_plan_start = {}
-chap_body_start = {}
+if "exact_merged" in toc_data and toc_data["exact_merged"].get("chap_start"):
+    em = toc_data["exact_merged"]
+    chap_plan_start = {int(k): int(v) for k, v in em["plan_start"].items()}
+    chap_body_start = {int(k): int(v) for k, v in em["chap_start"].items()}
+    bib_start_page = int(em["bib_start"])
+    appendix_start_page = int(em["app_start"])
+else:
+    cur_page = 1
+    chap_plan_start = {}
+    chap_body_start = {}
 
-for ch in range(1, 14):
-    ch_info = toc_data["toc"][str(ch)]
-    chap_plan_start[ch] = cur_page
-    cur_page += odd_advance(ch_info["plan_pages"])
-    chap_body_start[ch] = cur_page
-    cur_page += odd_advance(ch_info["chap_pages"])
+    for ch in range(1, 14):
+        ch_info = toc_data["toc"][str(ch)]
+        chap_plan_start[ch] = cur_page
+        cur_page += odd_advance(ch_info["plan_pages"])
+        chap_body_start[ch] = cur_page
+        cur_page += odd_advance(ch_info["chap_pages"])
 
-bib_start_page = cur_page
-cur_page += odd_advance(toc_data.get("ref_doc_pages", 4))
-appendix_start_page = cur_page
+    bib_start_page = cur_page
+    cur_page += odd_advance(toc_data.get("ref_doc_pages", 4))
+    appendix_start_page = cur_page
 
 FIGURES_META = [
     ("1.1", "โครงสร้างโปรเจค React Native Expo SDK 54 และระบบไฟล์หลัก", 1),
