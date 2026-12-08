@@ -9,27 +9,44 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 WD_STORY = 6
 WD_SECTION_BREAK_NEXT_PAGE = 2
-WD_HEADER_FOOTER_PRIMARY = 1
-WD_HEADER_FOOTER_FIRST_PAGE = 2
+WD_HEADER_FOOTER_PRIMARY = 1      # Odd pages when OddAndEvenPagesHeaderFooter is True
+WD_HEADER_FOOTER_FIRST_PAGE = 2   # First page when DifferentFirstPageHeaderFooter is True
+WD_HEADER_FOOTER_EVEN_PAGES = 3   # Even pages when OddAndEvenPagesHeaderFooter is True
 WD_FIELD_PAGE = 33
+WD_ALIGN_LEFT = 0
 WD_ALIGN_RIGHT = 2
 WD_FORMAT_DOCX = 16
 WD_FORMAT_PDF = 17
 WD_NO_HIGHLIGHT = 0
 
 
-def set_header_page_field(header_obj, parenthesized=False):
-    """Set right-aligned PAGE field in TH SarabunPSK 16pt (optionally wrapped in parentheses)."""
+def clear_hf(hf_obj):
+    hf_obj.LinkToPrevious = False
+    try:
+        while hf_obj.Range.Frames.Count > 0:
+            hf_obj.Range.Frames(1).Delete()
+    except Exception:
+        pass
+    try:
+        while hf_obj.Shapes.Count > 0:
+            hf_obj.Shapes(1).Delete()
+    except Exception:
+        pass
+    hf_obj.Range.Text = ""
+
+
+def set_header_page_field(header_obj, align=WD_ALIGN_RIGHT, parenthesized=False):
+    """Set PAGE field in TH SarabunPSK 16pt (Odd=Right, Even=Left, optional parentheses)."""
+    clear_hf(header_obj)
     rng = header_obj.Range
     rng.Text = ""
-    rng.ParagraphFormat.Alignment = WD_ALIGN_RIGHT
     if parenthesized:
         rng.InsertAfter("(")
-        rng.Collapse(0)  # wdCollapseEnd
+        rng.Collapse(0)
         rng.Fields.Add(Range=rng, Type=WD_FIELD_PAGE, PreserveFormatting=False)
-        rng = header_obj.Range
-        rng.InsertAfter(")")
+        header_obj.Range.InsertAfter(")")
     else:
+        rng.Collapse(1)  # wdCollapseStart before '\r' so Fields.Add preserves paragraph alignment
         rng.Fields.Add(Range=rng, Type=WD_FIELD_PAGE, PreserveFormatting=False)
 
     full_rng = header_obj.Range
@@ -41,6 +58,65 @@ def set_header_page_field(header_obj, parenthesized=False):
     full_rng.Font.Bold = 0
     full_rng.Font.BoldBi = 0
     full_rng.HighlightColorIndex = WD_NO_HIGHLIGHT
+    for p in full_rng.Paragraphs:
+        p.Alignment = align
+        p.LeftIndent = 0
+        p.RightIndent = 0
+        p.FirstLineIndent = 0
+
+
+def configure_section(sec, mode, restart_at=None):
+    ps = sec.PageSetup
+    if mode != "cover":
+        ps.TopMargin = 108.0
+        ps.BottomMargin = 72.0
+    ps.MirrorMargins = -1
+    ps.LeftMargin = 108.0   # Inside margin (1.5 in)
+    ps.RightMargin = 72.0   # Outside margin (1.0 in)
+    ps.Gutter = 0.0
+
+    ps.DifferentFirstPageHeaderFooter = -1
+    ps.OddAndEvenPagesHeaderFooter = -1
+
+    for hf_id in (WD_HEADER_FOOTER_PRIMARY, WD_HEADER_FOOTER_FIRST_PAGE, WD_HEADER_FOOTER_EVEN_PAGES):
+        clear_hf(sec.Headers(hf_id))
+        clear_hf(sec.Footers(hf_id))
+
+    h_odd = sec.Headers(WD_HEADER_FOOTER_PRIMARY)
+    h_even = sec.Headers(WD_HEADER_FOOTER_EVEN_PAGES)
+
+    if mode == "cover":
+        pass
+    elif mode == "blank":
+        h_odd.PageNumbers.RestartNumberingAtSection = False
+    elif mode == "front":
+        set_header_page_field(h_odd, align=WD_ALIGN_RIGHT, parenthesized=True)
+        set_header_page_field(h_even, align=WD_ALIGN_LEFT, parenthesized=True)
+        if restart_at is not None:
+            h_odd.PageNumbers.RestartNumberingAtSection = True
+            h_odd.PageNumbers.StartingNumber = restart_at
+        else:
+            h_odd.PageNumbers.RestartNumberingAtSection = False
+    elif mode == "main":
+        set_header_page_field(h_odd, align=WD_ALIGN_RIGHT, parenthesized=False)
+        set_header_page_field(h_even, align=WD_ALIGN_LEFT, parenthesized=False)
+        if restart_at is not None:
+            h_odd.PageNumbers.RestartNumberingAtSection = True
+            h_odd.PageNumbers.StartingNumber = restart_at
+        else:
+            h_odd.PageNumbers.RestartNumberingAtSection = False
+
+
+def mode_for_file(f_num):
+    if f_num in (1, 2):
+        return ("cover", None)
+    if f_num == 3:
+        return ("front", 1)
+    if 4 <= f_num <= 7:
+        return ("front", None)
+    if f_num == 8:
+        return ("main", 1)
+    return ("main", None)
 
 
 def clear_all_highlights(doc):
@@ -65,6 +141,20 @@ def get_sorted_chapter_files(src_dir):
                 matched.append((num, os.path.abspath(f)))
     matched.sort(key=lambda x: x[0])
     return matched
+
+
+def trim_trailing_insert_para(sec):
+    """Remove the 1 extra trailing empty paragraph created by InsertFile at end of section."""
+    sec_paras = sec.Range.Paragraphs
+    if sec_paras.Count > 1:
+        last_p = sec_paras(sec_paras.Count)
+        if not last_p.Range.Information(12):
+            raw = last_p.Range.Text
+            if "\x0c" not in raw and "\x07" not in raw and raw.strip() == "":
+                try:
+                    last_p.Range.Delete()
+                except Exception:
+                    pass
 
 
 def merge_course_files(src_dir, out_docx, out_pdf, out_clean_docx=None, out_clean_pdf=None):
@@ -93,81 +183,74 @@ def merge_course_files(src_dir, out_docx, out_pdf, out_clean_docx=None, out_clea
         # Open the first file (01-CoverOut.docx) as the base document
         first_num, first_path = files[0]
         master_doc = word.Documents.Open(first_path, ReadOnly=True)
+        configure_section(master_doc.Sections(1), *mode_for_file(first_num))
+        section_records = [(first_num, os.path.basename(first_path), *mode_for_file(first_num))]
+
         sel = word.Selection
 
         for idx, (f_num, f_path) in enumerate(files[1:], start=2):
+            master_doc.Repaginate()
+            cur_pages = master_doc.ComputeStatistics(2)
+
+            # Duplex odd-page rule: if previous file ended on an ODD physical page,
+            # the next page is EVEN -> insert a blank even filler section first!
+            if cur_pages % 2 == 1:
+                sel.EndKey(WD_STORY)
+                sel.InsertBreak(WD_SECTION_BREAK_NEXT_PAGE)
+                blank_sec_idx = master_doc.Sections.Count
+                configure_section(master_doc.Sections(blank_sec_idx), "blank", None)
+                section_records.append((0, "[BLANK-EVEN]", "blank", None))
+
+            prev_sec_count = master_doc.Sections.Count
             sel.EndKey(WD_STORY)
             sel.InsertBreak(WD_SECTION_BREAK_NEXT_PAGE)
             sel.InsertFile(FileName=f_path)
 
-            # Remove the 1 extra trailing empty paragraph created by InsertFile at the end of the section
-            sec = master_doc.Sections(idx)
-            sec_paras = sec.Range.Paragraphs
-            if sec_paras.Count > 1:
-                last_p = sec_paras(sec_paras.Count)
-                if last_p.Range.Text.strip() == "":
-                    try:
-                        last_p.Range.Delete()
-                    except Exception:
-                        pass
-            print(f"  Merged [{idx:02d}/{len(files):02d}]: {os.path.basename(f_path)}")
+            new_sec_count = master_doc.Sections.Count
+            trim_trailing_insert_para(master_doc.Sections(new_sec_count))
+
+            m_mode, m_restart = mode_for_file(f_num)
+            for s_i in range(prev_sec_count + 1, new_sec_count + 1):
+                r_at = m_restart if s_i == prev_sec_count + 1 else None
+                configure_section(master_doc.Sections(s_i), m_mode, r_at)
+                section_records.append((f_num, os.path.basename(f_path), m_mode, r_at))
+
+            master_doc.Repaginate()
+            start_phys = master_doc.Sections(prev_sec_count + 1).Range.Characters(1).Information(3)
+            end_phys = master_doc.ComputeStatistics(2)
+            print(
+                f"  Merged [{idx:02d}/{len(files):02d}]: {os.path.basename(f_path):22s} "
+                f"| PhysPg {start_phys:3d}..{end_phys:3d} (OddStart={start_phys % 2 == 1})"
+            )
 
         print("-" * 60)
-        print("Configuring section headers and continuous page numbering...")
+        print("Re-verifying section headers, mirror margins, and page fields...")
 
-        # Configure PageSetup, Headers, and Page Numbering per section
-        for sec_idx in range(1, master_doc.Sections.Count + 1):
-            f_num = files[sec_idx - 1][0]
-            sec = master_doc.Sections(sec_idx)
-            ps = sec.PageSetup
-            ps.TopMargin = 108.0
-            ps.BottomMargin = 72.0
-            ps.LeftMargin = 108.0
-            ps.RightMargin = 72.0
+        assert master_doc.Sections.Count == len(section_records), (
+            f"Section count mismatch: {master_doc.Sections.Count} vs {len(section_records)}"
+        )
 
-            h_primary = sec.Headers(WD_HEADER_FOOTER_PRIMARY)
-            h_first = sec.Headers(WD_HEADER_FOOTER_FIRST_PAGE)
-            f_primary = sec.Footers(WD_HEADER_FOOTER_PRIMARY)
-            f_first = sec.Footers(WD_HEADER_FOOTER_FIRST_PAGE)
-
-            h_primary.LinkToPrevious = False
-            h_first.LinkToPrevious = False
-            f_primary.LinkToPrevious = False
-            f_first.LinkToPrevious = False
-
-            f_primary.Range.Text = ""
-            f_first.Range.Text = ""
-
-            if f_num in (1, 2):
-                # Covers: no page numbers
-                ps.DifferentFirstPageHeaderFooter = 0
-                h_primary.Range.Text = ""
-                h_first.Range.Text = ""
-            elif 3 <= f_num <= 7:
-                # Frontmatter (03-Intro2 to 07-PlanT): parenthesized page numbers (1), (2), ...
-                ps.DifferentFirstPageHeaderFooter = -1
-                h_first.Range.Text = ""
-                set_header_page_field(h_primary, parenthesized=True)
-                if f_num == 3:
-                    h_primary.PageNumbers.RestartNumberingAtSection = True
-                    h_primary.PageNumbers.StartingNumber = 1
-                else:
-                    h_primary.PageNumbers.RestartNumberingAtSection = False
-            else:
-                # Main book content (08-Plan-I to 35-Appendix): Arabic page numbers 1..N
-                ps.DifferentFirstPageHeaderFooter = -1
-                h_first.Range.Text = ""
-                set_header_page_field(h_primary, parenthesized=False)
-                if f_num == 8:
-                    h_primary.PageNumbers.RestartNumberingAtSection = True
-                    h_primary.PageNumbers.StartingNumber = 1
-                else:
-                    h_primary.PageNumbers.RestartNumberingAtSection = False
+        for s_idx, (f_num, fname, m_mode, m_restart) in enumerate(section_records, start=1):
+            configure_section(master_doc.Sections(s_idx), m_mode, m_restart)
 
         master_doc.Fields.Update()
         master_doc.Repaginate()
         total_pages = master_doc.ComputeStatistics(2)
-        print(f"Total merged pages: {total_pages}")
+        print(f"Total merged physical pages: {total_pages}")
+
+        # Verify every file section starts on an ODD physical page
+        bad_parity = []
+        for s_idx, (f_num, fname, m_mode, m_restart) in enumerate(section_records, start=1):
+            if f_num == 0:
+                continue
+            phys_pg = master_doc.Sections(s_idx).Range.Characters(1).Information(3)
+            adj_pg = master_doc.Sections(s_idx).Range.Characters(1).Information(1)
+            if phys_pg % 2 == 0:
+                bad_parity.append((s_idx, fname, phys_pg, adj_pg))
+        if bad_parity:
+            print("[ERROR] Sections starting on EVEN physical page:", bad_parity)
+        else:
+            print("[VERIFIED] All 35 file sections start on ODD physical pages!")
 
         # 1. Save Highlighted Merged DOCX and PDF
         if out_docx:
@@ -245,4 +328,3 @@ if __name__ == "__main__":
         out_clean_docx=args.out_clean_docx,
         out_clean_pdf=args.out_clean_pdf,
     )
-

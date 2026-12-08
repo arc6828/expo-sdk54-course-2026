@@ -1,0 +1,537 @@
+{
+  "toc": {
+    "1": {
+      "plan_file": "08-Plan-I.docx",
+      "plan_pages": 3,
+      "chap_file": "09-Chater-I.docx",
+      "chap_pages": 16,
+      "sections": [
+        [
+          "1.1 ทำความรู้จัก React Native และ Expo",
+          1
+        ],
+        [
+          "1.2 การเปรียบเทียบการเลือกพัฒนาแอปพลิเคชัน",
+          2
+        ],
+        [
+          "1.3 การเตรียมความพร้อมและติดตั้งสภาพแวดล้อม (Environment Setup)",
+          3
+        ],
+        [
+          "1.4 การสร้างโปรเจคใหม่ด้วย create-expo-app",
+          4
+        ],
+        [
+          "1.5 โครงสร้างของโปรเจค React Native Expo SDK 54",
+          4
+        ],
+        [
+          "1.6 การรันโปรเจคและการทดสอบแอปพลิเคชัน",
+          6
+        ]
+      ],
+      "summary_page": 7,
+      "quiz_page": 9,
+      "ref_page": 16
+    },
+    "2": {
+      "plan_file": "10-Plan-II.docx",
+      "plan_pages": 2,
+      "chap_file": "11-Chater-II.docx",
+      "chap_pages": 15,
+      "sections": [
+        [
+          "2.1 การเขียนและประกาศสไตล์ใน React Native",
+          1
+        ],
+        [
+          "2.2 โครงสร้างกล่องและคุณสมบัติขนาดขอบเขต (Box Model)",
+          2
+        ],
+        [
+          "2.3 ทิศทางการวางแกนด้วย flexDirection และ flex",
+          2
+        ],
+        [
+          "2.4 การจัดกึ่งกลางและการจัดเรียงด้วย justifyContent และ alignItems",
+          4
+        ],
+        [
+          "2.5 การขึ้นบรรทัดใหม่และการเว้นช่องว่าง (flexWrap & gap)",
+          5
+        ],
+        [
+          "2.6 โค้ดตัวอย่างหน้าเลย์เอาต์โครงสร้าง Grid จำลอง",
+          5
+        ]
+      ],
+      "summary_page": 7,
+      "quiz_page": 8,
+      "ref_page": 15
+    },
+    "3": {
+      "plan_file": "12-Plan-III.docx",
+      "plan_pages": 3,
+      "chap_file": "13-Chater-III.docx",
+      "chap_pages": 21,
+      "sections": [
+        [
+          "3.1 คอมโพเนนต์แสดงผลรูปภาพ Image (Local และ Network Assets)",
+          1
+        ],
+        [
+          "3.2 คอมโพเนนต์รับข้อมูลข้อความ TextInput และการควบคุมคีย์บอร์ด",
+          2
+        ],
+        [
+          "3.3 การสร้างพื้นที่เลื่อนดูข้อมูลด้วย ScrollView เปรียบเทียบกับ View",
+          4
+        ],
+        [
+          "3.4 การจัดการเหตุการณ์การสัมผัสและการกดปุ่มด้วย Pressable",
+          5
+        ],
+        [
+          "3.5 การหลีกเลี่ยงพื้นที่ขอบจอด้วย SafeAreaView",
+          6
+        ],
+        [
+          "3.6 แนวคิดการสร้าง Custom Component และการกำหนด Props Interface ด้วย TypeScript",
+          7
+        ]
+      ],
+      "summary_page": 10,
+      "quiz_page": 12,
+      "ref_page": 21
+    },
+    "4": {
+      "plan_file": "14-Plan-IV.docx",
+      "plan_pages": 3,
+      "chap_file": "15-Chater-IV.docx",
+      "chap_pages": 22,
+      "sections": [
+        [
+          "4.1 แนวคิดของสถานะ (State) ใน React Native และการใช้งาน useState Hook",
+          1
+        ],
+        [
+          "4.2 ข้อแตกต่างและการทำงานร่วมกันระหว่าง State และ Props",
+          2
+        ],
+        [
+          "4.3 การทำแบบฟอร์มด้วย Controlled Components ผ่าน TextInput",
+          2
+        ],
+        [
+          "4.4 การแบ่งปันข้อมูลย้อนกลับด้วยหลักการ Lifting State Up",
+          4
+        ],
+        [
+          "4.5 การจัดทำฟอร์มคำนวณค่าดัชนีมวลกาย (BMI Calculation Form)",
+          5
+        ],
+        [
+          "4.6 การตรวจสอบความถูกต้องของฟอร์ม (Form Validation) และการแจ้งเตือนข้อผิดพลาด (Error Feedback)",
+          8
+        ],
+        [
+          "4.7 โค้ดตัวอย่างการประกอบฟอร์มลงทะเบียนพร้อมระบบตรวจสอบแบบเรียลไทม์",
+          9
+        ]
+      ],
+      "summary_page": 13,
+      "quiz_page": 14,
+      "ref_page": 22
+    },
+    "5": {
+      "plan_file": "16-Plan-V.docx",
+      "plan_pages": 3,
+      "chap_file": "17-Chater-V.docx",
+      "chap_pages": 16,
+      "sections": [
+        [
+          "5.1 ปัญหาประสิทธิภาพของ ScrollView กับข้อมูลขนาดใหญ่",
+          1
+        ],
+        [
+          "5.2 การแก้ไขด้วย FlatList ผ่านกลไก Virtualization และ Recycling",
+          1
+        ],
+        [
+          "5.3 โครงสร้างและพร็อพส์หลักของ FlatList (data, renderItem, keyExtractor)",
+          2
+        ],
+        [
+          "5.4 การดึงข้อมูลจาก REST API มาใช้ร่วมกับ FlatList",
+          3
+        ],
+        [
+          "5.5 การปรับแต่งส่วนประกอบลิสต์ (Header, Footer, Item Separator และ ListEmptyComponent)",
+          5
+        ],
+        [
+          "5.6 ฟีเจอร์ Pull-to-Refresh และ Infinite Scroll (onEndReached)",
+          5
+        ],
+        [
+          "5.7 การจัดกลุ่มข้อมูลด้วย SectionList",
+          6
+        ]
+      ],
+      "summary_page": 7,
+      "quiz_page": 9,
+      "ref_page": 16
+    },
+    "6": {
+      "plan_file": "18-Plan-VI.docx",
+      "plan_pages": 3,
+      "chap_file": "19-Chater-VI.docx",
+      "chap_pages": 15,
+      "sections": [
+        [
+          "6.1 แนวคิดการจัดเส้นทางแบบอิงโครงสร้างไฟล์ (File-based Routing)",
+          1
+        ],
+        [
+          "6.2 การสร้าง Layout และการจัดระเบียบโครงสร้างด้วย _layout.tsx",
+          1
+        ],
+        [
+          "6.3 ระบบนำทางแบบสะสมประวัติ (Stack Navigation)",
+          2
+        ],
+        [
+          "6.4 ระบบนำทางแบบแท็บบาร์ล่าง (Tab Navigation)",
+          2
+        ],
+        [
+          "6.5 การเชื่อมโยงลิงก์และเปลี่ยนหน้าจอ (Link และ Router Object)",
+          3
+        ],
+        [
+          "6.6 เส้นทางนำทางแบบไดนามิกและการอ่านค่าพารามิเตอร์ (Dynamic Routes และ useLocalSearchParams)",
+          5
+        ]
+      ],
+      "summary_page": 6,
+      "quiz_page": 8,
+      "ref_page": 15
+    },
+    "7": {
+      "plan_file": "20-Plan-VII.docx",
+      "plan_pages": 3,
+      "chap_file": "21-Chater-VII.docx",
+      "chap_pages": 15,
+      "sections": [
+        [
+          "7.1 ระบบพิกัดตำแหน่งสัมพัทธ์และสัมบูรณ์ (Relative and Absolute Positioning)",
+          1
+        ],
+        [
+          "7.2 การใช้งาน Custom Fonts ด้วย expo-font",
+          3
+        ],
+        [
+          "7.3 การใช้งานระบบเวกเตอร์ไอคอนด้วย @expo/vector-icons",
+          4
+        ],
+        [
+          "7.4 การจัดการรูปภาพประสิทธิภาพสูงด้วย expo-image",
+          6
+        ],
+        [
+          "7.5 การใช้งาน Blurhash Placeholder และ Transition",
+          6
+        ],
+        [
+          "7.6 การรองรับโหมดมืด (Dark Mode / Theme Support) ด้วย useColorScheme",
+          8
+        ]
+      ],
+      "summary_page": 9,
+      "quiz_page": 11,
+      "ref_page": 15
+    },
+    "8": {
+      "plan_file": "22-Plan-VIII.docx",
+      "plan_pages": 3,
+      "chap_file": "23-Chater-VIII.docx",
+      "chap_pages": 16,
+      "sections": [
+        [
+          "8.1 ความเข้าใจและการติดตั้ง AsyncStorage",
+          1
+        ],
+        [
+          "8.2 การทำงานพื้นฐานกับ AsyncStorage (CRUD Operations)",
+          2
+        ],
+        [
+          "8.3 การบันทึกและดึงข้อมูลออบเจกต์ซับซ้อน (JSON Serialization)",
+          3
+        ],
+        [
+          "8.4 การดึงข้อมูลจาก API ด้วย Fetch (HTTP GET)",
+          3
+        ],
+        [
+          "8.5 การส่งข้อมูลขึ้นเซิร์ฟเวอร์ด้วย Fetch (HTTP POST)",
+          5
+        ],
+        [
+          "8.6 ระบบจัดการสถานะ Loading และการดักจับข้อผิดพลาด (Error Handling)",
+          7
+        ],
+        [
+          "8.7 การประยุกต์ใช้ในการทำระบบจำเซสชันการล็อกอิน (Auth Token Caching)",
+          7
+        ]
+      ],
+      "summary_page": 9,
+      "quiz_page": 11,
+      "ref_page": 16
+    },
+    "9": {
+      "plan_file": "24-Plan-IX.docx",
+      "plan_pages": 3,
+      "chap_file": "25-Chater-IX.docx",
+      "chap_pages": 15,
+      "sections": [
+        [
+          "9.1 ระบบสิทธิ์การเข้าถึงอุปกรณ์ (Runtime Permissions)",
+          1
+        ],
+        [
+          "9.2 การเข้าถึงพิกัดตำแหน่งอุปกรณ์ด้วย expo-location",
+          2
+        ],
+        [
+          "9.3 การแปลงพิกัดกลับเป็นที่อยู่ (Reverse Geocoding)",
+          4
+        ],
+        [
+          "9.4 การติดตั้งและจัดแสดงแผนที่ด้วย react-native-maps",
+          4
+        ],
+        [
+          "9.5 การควบคุมแผนที่ (Region) และการใช้งาน Marker",
+          5
+        ],
+        [
+          "9.6 การใช้งานเซนเซอร์ตรวจความเร่งด้วย expo-sensors (Accelerometer)",
+          6
+        ],
+        [
+          "9.7 แนวทางการเขียนดักจับเหตุการณ์ปฏิเสธสิทธิ์และคืนค่าทรัพยากร (Permission Denied & Memory Cleanups)",
+          7
+        ]
+      ],
+      "summary_page": 8,
+      "quiz_page": 10,
+      "ref_page": 14
+    },
+    "10": {
+      "plan_file": "26-Plan-X.docx",
+      "plan_pages": 3,
+      "chap_file": "27-Chater-X.docx",
+      "chap_pages": 13,
+      "sections": [
+        [
+          "10.1 สถาปัตยกรรม BaaS และคลาวด์ดาต้าเบสของ Supabase",
+          1
+        ],
+        [
+          "10.2 การติดตั้งและตั้งค่า Supabase Client ใน Expo SDK 54",
+          2
+        ],
+        [
+          "10.3 การอ่านข้อมูลจากตารางและการกรองข้อมูล",
+          3
+        ],
+        [
+          "10.4 การเพิ่มข้อมูลแถวใหม่ลงในฐานข้อมูล",
+          4
+        ],
+        [
+          "10.5 การแก้ไขและปรับปรุงข้อมูลในตาราง",
+          4
+        ],
+        [
+          "10.6 การลบข้อมูลออกจากตาราง",
+          5
+        ],
+        [
+          "10.7 การจัดการสถานะการทำงานและประมวลผลข้อผิดพลาด",
+          5
+        ]
+      ],
+      "summary_page": 6,
+      "quiz_page": 8,
+      "ref_page": 13
+    },
+    "11": {
+      "plan_file": "28-Plan-XI.docx",
+      "plan_pages": 3,
+      "chap_file": "29-Chater-XI.docx",
+      "chap_pages": 16,
+      "sections": [
+        [
+          "11.1 กลไกการจัดการสิทธิ์กล้องถ่ายรูปและคลังภาพ",
+          1
+        ],
+        [
+          "11.2 การใช้งาน CameraView เพื่อพรีวิวภาพสดและสลับมุมกล้อง",
+          2
+        ],
+        [
+          "11.3 การลั่นชัตเตอร์ถ่ายภาพนิ่งด้วยเมธอด takePictureAsync",
+          3
+        ],
+        [
+          "11.4 การเลือกรูปภาพและสื่อผ่านไลบรารี expo-image-picker",
+          4
+        ],
+        [
+          "11.5 ระบบจัดการไฟล์แบบ Private Sandbox Storage ด้วย expo-file-system",
+          5
+        ],
+        [
+          "11.6 ระบบจัดการไฟล์แบบ Shared Media Storage ด้วย expo-media-library",
+          6
+        ],
+        [
+          "11.7 ระบบจัดการไฟล์แบบ Cloud Storage Network ผ่านบริการ Supabase Storage",
+          7
+        ]
+      ],
+      "summary_page": 9,
+      "quiz_page": 11,
+      "ref_page": 15
+    },
+    "12": {
+      "plan_file": "30-Plan-XII.docx",
+      "plan_pages": 3,
+      "chap_file": "31-Chater-XII.docx",
+      "chap_pages": 12,
+      "sections": [
+        [
+          "12.1 แนวคิดระบบยืนยันตัวตนและการจัดการสิทธิ์การเข้าถึงข้อมูล",
+          1
+        ],
+        [
+          "12.2 สถาปัตยกรรมระบบของ Supabase Auth และบริการ GoTrue API",
+          1
+        ],
+        [
+          "12.3 การสร้างฟังก์ชันสมัครสมาชิกและเข้าสู่ระบบด้วยอีเมลและรหัสผ่าน",
+          2
+        ],
+        [
+          "12.4 การจัดการเซสชันผู้ใช้และตัวดักจับสถานะผ่าน onAuthStateChange",
+          3
+        ],
+        [
+          "12.5 การรักษาความปลอดภัยระดับอุปกรณ์ด้วยไลบรารี expo-secure-store",
+          4
+        ],
+        [
+          "12.6 การสร้าง AuthProvider และการจัดการสถานะผู้ใช้ด้วย useContext",
+          5
+        ]
+      ],
+      "summary_page": 6,
+      "quiz_page": 8,
+      "ref_page": 12
+    },
+    "13": {
+      "plan_file": "32-Plan-XIII.docx",
+      "plan_pages": 3,
+      "chap_file": "33-Chater-XIII.docx",
+      "chap_pages": 14,
+      "sections": [
+        [
+          "13.1 เทคนิคการตรวจสอบและแก้ไขข้อผิดพลาดใน Expo SDK 54 (Debugging)",
+          1
+        ],
+        [
+          "13.2 สถาปัตยกรรมและหลักการของ Expo Application Services (EAS)",
+          2
+        ],
+        [
+          "13.3 การจัดเตรียมความพร้อมแอปพลิเคชันใน app.json",
+          2
+        ],
+        [
+          "13.4 การตั้งค่าโปรไฟล์การคอมไพล์ใน eas.json",
+          3
+        ],
+        [
+          "13.5 ขั้นตอนการสั่งรันคอมไพล์ด้วยคำสั่ง EAS CLI",
+          4
+        ],
+        [
+          "13.6 แนวทางและกระบวนการเผยแพร่แอปขึ้น App Stores",
+          5
+        ],
+        [
+          "13.7 ขั้นตอนการอัปเกรดเวอร์ชันของ Expo SDK (Upgrading Expo SDK)",
+          6
+        ]
+      ],
+      "summary_page": 7,
+      "quiz_page": 9,
+      "ref_page": 14
+    }
+  },
+  "tables": [
+    {
+      "num": "1.1",
+      "title": "การเปรียบเทียบแนวทางการพัฒนาแอปพลิเคชันด้วย React Native และ Expo",
+      "rel_page": 2,
+      "ch_num": 1
+    },
+    {
+      "num": "2.1",
+      "title": "ค่าคงที่และทิศทางการจัดวางของ flexDirection",
+      "rel_page": 3,
+      "ch_num": 2
+    },
+    {
+      "num": "3.1",
+      "title": "การเปรียบเทียบคุณสมบัติระหว่าง View และ ScrollView",
+      "rel_page": 4,
+      "ch_num": 3
+    },
+    {
+      "num": "4.1",
+      "title": "การเปรียบเทียบคุณลักษณะระหว่าง State และ Props",
+      "rel_page": 2,
+      "ch_num": 4
+    },
+    {
+      "num": "11.1",
+      "title": "สรุปเปรียบเทียบระบบจัดเก็บไฟล์ทั้ง 3 รูปแบบ",
+      "rel_page": 8,
+      "ch_num": 11
+    }
+  ],
+  "figures_rel_pages": {
+    "1": 4,
+    "2": 2,
+    "3": 7,
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 3,
+    "9": 1,
+    "10": 1,
+    "11": 5,
+    "12": 1,
+    "13": 2
+  },
+  "intro_pages": 1,
+  "ref_doc_pages": 4,
+  "app_doc_pages": 4
+}
