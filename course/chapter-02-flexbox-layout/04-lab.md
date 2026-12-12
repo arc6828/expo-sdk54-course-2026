@@ -13,21 +13,7 @@
 ---
 
 ## 2) โจทย์และข้อกำหนดปฏิบัติการ (Requirements)
-ผู้เรียนต้องเขียนซอร์สโค้ดเพื่อสร้างหน้าจอแดชบอร์ดจำลองลงในไฟล์ `app/index.tsx` ภายหลังจากการรีเซ็ตโครงสร้างโครงการเริ่มต้นแล้ว โดยแบ่งโครงสร้างเลย์เอาต์ออกเป็น 4 ส่วนหลักตามแผนผังจำลองต่อไปนี้
-
-```text
-+------------------------------------------+
-|  [Header Bar] (Title & Notification Dot) |
-+------------------------------------------+
-|  [Status Summary Card] (Full Width)      |
-+------------------------------------------+
-|  [2x2 Menu Grid Block]                  |
-|  - [Menu 1 (47%)]    - [Menu 2 (47%)]    |
-|  - [Menu 3 (47%)]    - [Menu 4 (47%)]    |
-+------------------------------------------+
-|  [Footer Navigation Bar]                 |
-+------------------------------------------+
-```
+ผู้เรียนต้องเขียนซอร์สโค้ดเพื่อสร้างหน้าจอแดชบอร์ดจำลองลงในไฟล์ `app/index.tsx` ภายหลังจากการรีเซ็ตโครงสร้างโครงการเริ่มต้นแล้ว โดยแบ่งโครงสร้างเลย์เอาต์ออกเป็น 4 ส่วนเรียงจากบนลงล่าง ได้แก่ แถบส่วนหัว (Header Bar) การ์ดสรุปสถานะเต็มความกว้าง (Status Summary Card) ตารางบล็อกเมนูขนาด 2 คูณ 2 (Menu Grid Block) และแถบนำทางส่วนท้าย (Footer Navigation Bar)
 
 ### รายละเอียดเงื่อนไขการจัดสไตล์
 2.1) กำหนดสีพื้นหลังหลักของหน้าจอแอปพลิเคชันเป็นโทนสีเทาดำเข้ม (`#0f172a`)
@@ -45,187 +31,21 @@
 
 ---
 
-### ขั้นตอนที่ 2 การเขียนโค้ดแบ่งโครงสร้างหลัก (Layout Partitioning)
-คัดลอกโครงสร้างคอมโพเนนต์เริ่มต้นด้านล่างนี้ไปวางในไฟล์ `app/index.tsx` เพื่อแบ่งส่วนประกอบหลักทั้ง 4 ส่วนของหน้าจอแดชบอร์ดและวิเคราะห์ลำดับชั้นของกล่องคอนเทนเนอร์
-
-```tsx
-import { StyleSheet, Text, View } from 'react-native';
-
-export default function SmartHomeDashboard() {
-  return (
-    <View style={styles.container}>
-      
-      {/* 1. Header Bar */}
-      <View style={styles.header}>
-        <Text style={styles.headerText}>HOME CONTROL</Text>
-        <View style={styles.statusContainer}>
-          <View style={styles.statusDot} />
-          <Text style={styles.statusDotText}>ONLINE</Text>
-        </View>
-      </View>
-
-      {/* 2. Status Summary Card */}
-      <View style={styles.statusCard}>
-        <Text style={styles.cardTitle}>อุณหภูมิห้องโดยรวม</Text>
-        <Text style={styles.cardValue}>24°C</Text>
-        <Text style={styles.cardStatus}>ระบบปรับอากาศกำลังทำงานระดับปกติ</Text>
-      </View>
-
-      {/* 3. 2x2 Menu Grid Block */}
-      <View style={styles.menuGrid}>
-        
-        {/* บล็อกเมนู 1 */}
-        <View style={[styles.menuItem, { backgroundColor: '#ea580c' }]}>
-          <Text style={styles.menuEmoji}>💡</Text>
-          <Text style={styles.menuText}>ห้องนั่งเล่น</Text>
-        </View>
-
-        {/* บล็อกเมนู 2 */}
-        <View style={[styles.menuItem, { backgroundColor: '#2563eb' }]}>
-          <Text style={styles.menuEmoji}>🔒</Text>
-          <Text style={styles.menuText}>ความปลอดภัย</Text>
-        </View>
-
-        {/* บล็อกเมนู 3 */}
-        <View style={[styles.menuItem, { backgroundColor: '#16a34a' }]}>
-          <Text style={styles.menuEmoji}>🔌</Text>
-          <Text style={styles.menuText}>เครื่องใช้ไฟฟ้า</Text>
-        </View>
-
-        {/* บล็อกเมนู 4 */}
-        <View style={[styles.menuItem, { backgroundColor: '#db2777' }]}>
-          <Text style={styles.menuEmoji}>🎵</Text>
-          <Text style={styles.menuText}>เครื่องเสียง</Text>
-        </View>
-
-      </View>
-
-      {/* 4. Footer Navigation Bar */}
-      <View style={styles.footer}>
-        <Text style={styles.footerItemActive}>หน้าหลัก</Text>
-        <Text style={styles.footerItem}>อุปกรณ์</Text>
-        <Text style={styles.footerItem}>ตั้งค่า</Text>
-      </View>
-
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  // ให้ผู้เรียนระบุสไตล์ชีทสำหรับจัดแนวทาง Flexbox ที่ขั้นตอนถัดไป
-});
-```
+### ขั้นตอนที่ 2 แนวทางการแบ่งโครงสร้างคอมโพเนนต์หลัก
+ออกแบบโครงสร้าง JSX ภายในไฟล์ `app/index.tsx` โดยสร้างคอนเทนเนอร์แม่ `<View>` ครอบองค์ประกอบย่อยทั้ง 4 ส่วนตามคำใบ้ต่อไปนี้
+1) ส่วนที่ 1 แถบส่วนหัว สร้าง `<View>` ที่ภายในประกอบด้วย `<Text>` แสดงชื่อระบบทางด้านซ้าย และกลุ่ม `<View>` ย่อยทางด้านขวาสำหรับวางจุดวงกลมสถานะสีเขียวคู่กับข้อความสถานะออนไลน์
+2) ส่วนที่ 2 การ์ดสรุปสถานะ สร้าง `<View>` สำหรับแสดงหัวข้ออุณหภูมิห้อง ตัวเลขอุณหภูมิขนาดใหญ่ และข้อความแจ้งสถานะการทำงานของระบบปรับอากาศเรียงตามแนวตั้ง
+3) ส่วนที่ 3 ตารางเมนู 2 คูณ 2 สร้าง `<View>` ทำหน้าที่เป็นคอนเทนเนอร์ตารางที่บรรจุกล่อง `<View>` ลูกจำนวน 4 กล่อง ได้แก่ หมวดห้องนั่งเล่น หมวดความปลอดภัย หมวดเครื่องใช้ไฟฟ้า และหมวดเครื่องเสียง โดยผสานสไตล์ร่วมเข้ากับสีพื้นหลังเฉพาะของแต่ละกล่อง
+4) ส่วนที่ 4 แถบนำทางส่วนท้าย สร้าง `<View>` บรรจุรายการ `<Text>` จำนวน 3 เมนู ได้แก่ หน้าหลัก อุปกรณ์ และตั้งค่า โดยกำหนดสีเน้นพิเศษให้กับเมนูหน้าหลักเพื่อแสดงสถานะหน้าจอปัจจุบัน
 
 ---
 
-### ขั้นตอนที่ 3 การระบุสไตล์และคลาสการจัดตำแหน่งด้วย Flexbox
-เพิ่มชุดคำสั่งตกแต่งรูปแบบลงในเมธอด `StyleSheet.create` บริเวณส่วนท้ายของไฟล์ `app/index.tsx` เพื่อกำหนดขนาดและจัดตำแหน่งกล่องทั้งหมดให้ตรงตามข้อกำหนดของปฏิบัติการ
-
-```tsx
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#0f172a', // ธีมพื้นหลัง Dark Mode Slate
-    paddingTop: 60,            // เว้นหลบหน้าจอด้านบน
-    paddingHorizontal: 20,
-    justifyContent: 'space-between', // ช่วยดึงส่วนหัว ตัวเนื้อหา และส่วนท้ายแยกชิดขอบห่างจากกัน
-    paddingBottom: 20,
-  },
-  header: {
-    flexDirection: 'row',        // เรียงแนวนอน
-    justifyContent: 'space-between', // ดึงหัวหนังสือชิดซ้าย จุดเขียวชิดขวา
-    alignItems: 'center',        // จัดวัตถุกึ่งกลางแนวแกนรอง (แนวตั้ง)
-    borderBottomWidth: 1,
-    borderColor: '#1e293b',
-    paddingBottom: 12,
-  },
-  headerText: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#ffffff',
-    letterSpacing: 1,
-  },
-  statusContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-  },
-  statusDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,             // ทำสัญลักษณ์วงกลมสมบูรณ์
-    backgroundColor: '#22c55e',  // สีเขียวนีออน
-  },
-  statusDotText: {
-    color: '#22c55e',
-    fontSize: 12,
-    fontWeight: 'bold',
-  },
-  statusCard: {
-    backgroundColor: '#1e293b',
-    borderRadius: 16,
-    padding: 20,
-    width: '100%',
-    borderWidth: 1,
-    borderColor: '#334155',
-    marginVertical: 10,
-  },
-  cardTitle: {
-    color: '#94a3b8',
-    fontSize: 14,
-    marginBottom: 4,
-  },
-  cardValue: {
-    color: '#ffffff',
-    fontSize: 32,
-    fontWeight: 'bold',
-    marginBottom: 4,
-  },
-  cardStatus: {
-    color: '#38bdf8',
-    fontSize: 12,
-  },
-  menuGrid: {
-    flexDirection: 'row',        // จัดวัตถุลูกวางแนวนอน
-    flexWrap: 'wrap',            // ถ้าวัตถุเกินความกว้าง ให้ตัดขึ้นแถวใหม่
-    gap: 16,                     // เว้นระยะขอบรอบทุกด้าน
-    justifyContent: 'space-between', // ผลักสัดส่วนเมนูสองฝั่งให้ออกชิดขอบ
-    marginVertical: 10,
-  },
-  menuItem: {
-    width: '47%',                // ความกว้างกล่องต่อชิ้น (แบ่งคู่ได้ 2 บล็อกพอดีและเหลือที่เว้น gap)
-    height: 110,
-    borderRadius: 16,
-    padding: 16,
-    justifyContent: 'space-between', // ช่วยดึง Emoji อยู่บน ชื่อข้อความอยู่ข้างล่าง
-  },
-  menuEmoji: {
-    fontSize: 28,
-  },
-  menuText: {
-    color: '#ffffff',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
-  footer: {
-    flexDirection: 'row',
-    justifyContent: 'space-evenly', // กระจายพื้นที่ว่างแบ่งเท่า ๆ กันระหว่าง 3 ปุ่มเมนู
-    backgroundColor: '#1e293b',
-    paddingVertical: 14,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: '#334155',
-  },
-  footerItem: {
-    color: '#64748b',
-    fontWeight: 'bold',
-  },
-  footerItemActive: {
-    color: '#38bdf8',            // ปรับสีเมนูแรกเป็นสีฟ้านีออนแสดงการแอ็คทีฟหน้าปัจจุบัน
-    fontWeight: 'bold',
-  },
-});
-```
+### ขั้นตอนที่ 3 แนวทางการกำหนดสไตล์และจัดตำแหน่งด้วย Flexbox
+ประกาศชุดสไตล์ผ่าน `StyleSheet.create` โดยประยุกต์ใช้คุณสมบัติ Flexbox ตามคำแนะนำต่อไปนี้
+1) คอนเทนเนอร์หลักของหน้าจอกำหนด `flex` เป็น `1` เว้นระยะขอบด้านบน `paddingTop` ประมาณ `60` เพื่อหลบแถบสถานะของอุปกรณ์ และใช้ `justifyContent` ค่า `'space-between'` เพื่อกระจายส่วนหัว เนื้อหากลาง และส่วนท้ายให้แยกชิดขอบบนและล่างอย่างสมดุล
+2) แถบส่วนหัวกำหนด `flexDirection` เป็น `'row'` ร่วมกับ `justifyContent` ค่า `'space-between'` และ `alignItems` ค่า `'center'` ส่วนจุดสถานะสีเขียวสร้างได้จากการกำหนด `width` และ `height` เท่ากับ `8` พร้อมตั้งค่า `borderRadius` เท่ากับ `4`
+3) คอนเทนเนอร์ตารางเมนูกำหนด `flexDirection` เป็น `'row'` เปิดการตัดขึ้นแถวใหม่ด้วย `flexWrap` ค่า `'wrap'` กำหนดระยะห่าง `gap` เท่ากับ `16` และกำหนดความกว้างของกล่องเมนูลูกแต่ละชิ้นเป็น `'47%'` เพื่อให้วางเรียงแถวละ 2 กล่องได้อย่างพอดีโดยไม่ล้นขอบ
+4) แถบนำทางส่วนท้ายกำหนด `flexDirection` เป็น `'row'` และใช้ `justifyContent` ค่า `'space-evenly'` เพื่อแบ่งช่องไฟระหว่างรายการเมนูทั้ง 3 ปุ่มให้เท่ากันทุกส่วน
 
 ---
 

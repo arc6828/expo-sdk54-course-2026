@@ -15,16 +15,7 @@
 
 ## 2) โจทย์และข้อกำหนดปฏิบัติการ
 
-ผู้เรียนต้องจัดวางโครงสร้างไฟล์หลักของโครงการตามแผนผังดังต่อไปนี้
-
-```text
-โครงสร้างไฟล์หลักปฏิบัติการ:
-├── .env                              => คีย์ความปลอดภัย EXPO_PUBLIC_SUPABASE_URL และ EXPO_PUBLIC_SUPABASE_ANON_KEY
-├── lib/
-│   └── supabase.ts                   => กำหนดค่า Supabase Client เชื่อมต่อผ่าน Secure Store Adapter
-└── app/
-    └── index.tsx                     => หน้าควบคุมฟังก์ชัน สมัคร/ล็อกอิน และ Dashboard จัดการข้อมูลสมุดบันทึกส่วนตัว
-```
+ผู้เรียนต้องจัดวางโครงสร้างไฟล์หลักของโครงการประกอบด้วย ไฟล์ `.env` สำหรับเก็บค่า `EXPO_PUBLIC_SUPABASE_URL` และ `EXPO_PUBLIC_SUPABASE_ANON_KEY` ไฟล์ `lib/supabase.ts` สำหรับตั้งค่า Supabase Client ให้เชื่อมต่อผ่านตัวแปลง `expo-secure-store` และไฟล์ `app/index.tsx` สำหรับควบคุมแบบฟอร์มสมัครสมาชิก การเข้าสู่ระบบ และหน้าแดชบอร์ดสมุดบันทึกส่วนตัว
 
 ### รายละเอียดเงื่อนไขการทำงานของแอปพลิเคชัน
 
@@ -45,40 +36,14 @@
 npx expo install expo-secure-store
 ```
 
-### ขั้นตอนที่ 2 ตั้งค่าเชื่อมต่อ Supabase Client ผ่าน Secure Store Adapter
+### ขั้นตอนที่ 2 แนวทางการตั้งค่า Supabase Client ร่วมกับ Secure Store Adapter
+1) สร้างหรือปรับปรุงไฟล์ `lib/supabase.ts` โดยนำเข้า `'react-native-url-polyfill/auto'` ฟังก์ชัน `createClient` จาก `@supabase/supabase-js` และโมดูล `SecureStore` จาก `expo-secure-store`
+2) สร้างออบเจกต์ตัวแปลง `ExpoSecureStoreAdapter` ที่กำหนดเมธอด `getItem`, `setItem` และ `removeItem` ให้เชื่อมโยงไปยังฟังก์ชัน `SecureStore.getItemAsync`, `SecureStore.setItemAsync` และ `SecureStore.deleteItemAsync` ตามลำดับ
+3) ส่งออบเจกต์ตัวแปลงดังกล่าวเข้าไปในตัวเลือก `auth.storage` ของฟังก์ชัน `createClient` พร้อมตั้งค่า `autoRefreshToken` เป็น `true`, `persistSession` เป็น `true` และ `detectSessionInUrl` เป็น `false`
 
-สร้างหรือปรับปรุงไฟล์ `lib/supabase.ts` เพื่อกำหนดให้ Supabase Client จัดเก็บและลบข้อมูลเซสชันผ่านโมดูล `expo-secure-store` โดยอัตโนมัติ
-
-```typescript
-import 'react-native-url-polyfill/auto';
-import { createClient } from '@supabase/supabase-js';
-import * as SecureStore from 'expo-secure-store';
-
-// คลาสตัวช่วยจัดการ Secure Store
-const ExpoSecureStoreAdapter = {
-  getItem: (key: string) => {
-    return SecureStore.getItemAsync(key);
-  },
-  setItem: (key: string, value: string) => {
-    return SecureStore.setItemAsync(key, value);
-  },
-  removeItem: (key: string) => {
-    return SecureStore.deleteItemAsync(key);
-  },
-};
-
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    storage: ExpoSecureStoreAdapter,
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: false,
-  },
-});
-```
+### ขั้นตอนที่ 3 แนวทางการจัดการสถานะเซสชันและการสลับหน้าจอใน `app/index.tsx`
+1) ใช้ `useEffect` เรียก `supabase.auth.getSession()` เพื่อตรวจสอบเซสชันเดิมที่เข้ารหัสเก็บไว้ในเครื่องตอนเปิดแอปพลิเคชัน ควบคู่กับการลงทะเบียน `supabase.auth.onAuthStateChange()` เพื่ออัปเดตตัวแปรสถานะ `session` แบบเรียลไทม์เมื่อมีการเข้าหรือออกจากระบบ
+2) เขียนตรรกะตรวจสอบรูปแบบอีเมลและความยาวรหัสผ่านขั้นต่ำ 6 ตัวอักษร ผูกปุ่มสมัครสมาชิกเข้ากับ `supabase.auth.signUp({ email, password })` และผูกปุ่มเข้าสู่ระบบเข้ากับ `supabase.auth.signInWithPassword({ email, password })` โดยตรวจสอบออบเจกต์ `error` ที่ตอบกลับมาเพื่อแสดงข้อความแจ้งเตือนอย่างชัดเจน และสลับเรนเดอร์หน้าแดชบอร์ดสมุดบันทึกพร้อมปุ่ม `supabase.auth.signOut()` ทันทีเมื่อตรวจพบค่า `session`
 
 ---
 

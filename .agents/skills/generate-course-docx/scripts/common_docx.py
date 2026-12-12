@@ -85,6 +85,8 @@ def configure_section_book_layout(sec, mode="main", restart_at=None):
     if mode != "cover":
         ps.TopMargin = 108.0
         ps.BottomMargin = 72.0
+    ps.HeaderDistance = 72.0  # Header from Top = 1.0 inch (72 pt)
+    ps.FooterDistance = 36.0
     ps.MirrorMargins = -1
     ps.LeftMargin = 108.0   # Inside margin (1.5 in)
     ps.RightMargin = 72.0   # Outside margin (1.0 in)
@@ -171,6 +173,19 @@ def collapse_empty_paragraphs(doc):
             except Exception:
                 pass
             break
+
+
+def ensure_normal_style_sarabun(doc):
+    """Force the document's Normal style to TH SarabunPSK 16pt so assigning Normal never reverts to Angsana/Cordia."""
+    try:
+        st = doc.Styles("Normal")
+        st.Font.Name = "TH SarabunPSK"
+        st.Font.NameBi = "TH SarabunPSK"
+        st.Font.NameOther = "TH SarabunPSK"
+        st.Font.Size = 16
+        st.Font.SizeBi = 16
+    except Exception:
+        pass
 
 
 def clean_thai_prose_segment(txt):

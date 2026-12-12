@@ -15,17 +15,7 @@
 
 ## 2) โจทย์และข้อกำหนดปฏิบัติการ
 
-ผู้เรียนต้องจัดสร้างโครงการ React Native บน Expo SDK 54 โดยมีโครงสร้างไฟล์ดังต่อไปนี้
-
-```text
-โครงสร้างไฟล์ปฏิบัติการ:
-├── .env                              => บรรจุคีย์โครงการ EXPO_PUBLIC_SUPABASE_URL และ EXPO_PUBLIC_SUPABASE_ANON_KEY
-├── app.json                          => ลงทะเบียนคำอนุญาตสิทธิ์ใช้งานกล้อง อัลบั้มภาพ และคลังภาพส่วนกลาง
-├── lib/
-│   └── supabase.ts                   => สร้างอินสแตนซ์ Supabase Client
-└── app/
-    └── index.tsx                     => หน้าจอจัดแสดงโปรไฟล์ แผงกล้อง Modal และฟังก์ชันการเขียนไฟล์ 3 ระบบ
-```
+ผู้เรียนต้องจัดสร้างโครงการ React Native บน Expo SDK 54 โดยแบ่งโครงสร้างไฟล์ออกเป็น 4 ส่วนหลัก ได้แก่ ไฟล์ `.env` สำหรับเก็บค่า `EXPO_PUBLIC_SUPABASE_URL` และ `EXPO_PUBLIC_SUPABASE_ANON_KEY` ไฟล์ `app.json` สำหรับลงทะเบียนปลั๊กอินขอสิทธิ์ใช้งานกล้องและคลังภาพ ไฟล์ `lib/supabase.ts` สำหรับสร้างอินสแตนซ์เชื่อมต่อ Supabase Client และไฟล์ `app/index.tsx` สำหรับพัฒนาหน้าจอจัดการรูปโปรไฟล์ แผงกล้องในหน้าต่าง Modal และฟังก์ชันบันทึกไฟล์ทั้ง 3 ระบบ
 
 ### การตั้งค่าพื้นที่จัดเก็บไฟล์บน Supabase Storage
 
@@ -45,60 +35,13 @@
 npx expo install expo-camera expo-image-picker expo-file-system expo-media-library @react-native-async-storage/async-storage base64-js
 ```
 
-### ขั้นตอนที่ 2 กำหนดค่าปลั๊กอินขออนุญาตสิทธิ์ในไฟล์ `app.json`
+### ขั้นตอนที่ 2 แนวทางการกำหนดค่าปลั๊กอินขออนุญาตสิทธิ์ในไฟล์ `app.json`
+เปิดไฟล์ `app.json` และเพิ่มการตั้งค่าปลั๊กอินทั้ง 3 รายการลงในอาร์เรย์ `"plugins"` ภายใต้คีย์ `"expo"` ได้แก่ ปลั๊กอิน `"expo-camera"` พร้อมระบุข้อความใน `"cameraPermission"` ปลั๊กอิน `"expo-image-picker"` พร้อมระบุข้อความใน `"photosPermission"` และปลั๊กอิน `"expo-media-library"` พร้อมระบุข้อความชี้แจงสิทธิ์การบันทึกภาพลงคลังแกลเลอรีของเครื่อง
 
-แก้ไขไฟล์ `app.json` เพื่อลงทะเบียนข้อความชี้แจงวัตถุประสงค์การขอสิทธิ์เข้าใช้งานกล้อง อัลบั้มภาพ และคลังสื่อส่วนกลางของอุปกรณ์
-
-```json
-{
-  "expo": {
-    "name": "MultiAvatarApp",
-    "slug": "multi-avatar-app",
-    "version": "1.0.0",
-    "plugins": [
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "แอปต้องการขอสิทธิ์เข้าใช้งานกล้องเพื่อใช้ในการถ่ายภาพโปรไฟล์"
-        }
-      ],
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "แอปต้องการขอสิทธิ์เข้าถึงคลังสื่อภาพเพื่อดึงภาพมาอัปเกรดโปรไฟล์"
-        }
-      ],
-      [
-        "expo-media-library",
-        {
-          "photosPermission": "แอปต้องการขอสิทธิ์เขียนบันทึกไฟล์ภาพถ่ายของแอปเพื่อนำไปบันทึกลงคลังแกลเลอรีเครื่อง"
-        }
-      ]
-    ]
-  }
-}
-```
-
-### ขั้นตอนที่ 3 กำหนดตัวแปรสภาพแวดล้อมและสร้างโมดูล `lib/supabase.ts`
-
-1) สร้างไฟล์ `.env` ไว้ที่โฟลเดอร์รากของโครงการเพื่อจัดเก็บค่า URL และ Anon Key ของโครงการ Supabase
-
-```text
-EXPO_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-public-key-here
-```
-
-2) สร้างไฟล์ `lib/supabase.ts` เพื่อประกาศตัวแปรเชื่อมต่อกับบริการหลังบ้านของ Supabase
-
-```typescript
-import 'react-native-url-polyfill/auto';
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
-```
+### ขั้นตอนที่ 3 แนวทางการเชื่อมต่อ Supabase และพัฒนาฟังก์ชันบันทึกภาพ 3 ระบบ
+1) กำหนดค่าตัวแปรสภาพแวดล้อมในไฟล์ `.env` และสร้างโมดูล `lib/supabase.ts` โดยนำเข้า `'react-native-url-polyfill/auto'` ร่วมกับฟังก์ชัน `createClient` เช่นเดียวกับบทเรียนก่อนหน้า
+2) พัฒนาส่วนรับรูปภาพในไฟล์ `app/index.tsx` ให้รองรับทั้งการเลือกรูปจากอัลบั้มด้วย `ImagePicker.launchImageLibraryAsync()` และการถ่ายภาพสดผ่านคอมโพเนนต์ `<CameraView>` ที่ผูกตัวแปรอ้างอิง `ref` สำหรับสั่ง `takePictureAsync()`
+3) เมื่อได้พาธ URI ของรูปภาพชั่วคราวมาแล้ว ให้พัฒนาฟังก์ชันบันทึกแยกตามสถาปัตยกรรมทั้ง 3 รูปแบบ ได้แก่ การคัดลอกไปเก็บใน Sandbox ถาวรด้วย `FileSystem.copyAsync()` ไปยัง `FileSystem.documentDirectory` การบันทึกลงแกลเลอรีสาธารณะของเครื่องด้วย `MediaLibrary.saveToLibraryAsync()` และการอัปโหลดขึ้นคลาวด์โดยอ่านไฟล์เป็นสตริง Base64 ด้วย `FileSystem.readAsStringAsync()` แปลงเป็นข้อมูลไบนารีผ่านฟังก์ชัน ` toByteArray` ของ `base64-js` แล้วส่งขึ้น Bucket ชื่อ `'avatars'` ด้วยเมธอด `.upload()` ก่อนดึงลิงก์สาธารณะด้วย `.getPublicUrl()` มาแสดงผลบนหน้าจอ
 
 ---
 

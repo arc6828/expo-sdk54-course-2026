@@ -2,9 +2,9 @@
   "toc": {
     "1": {
       "plan_file": "08-Plan-I.docx",
-      "plan_pages": 3,
+      "plan_pages": 2,
       "chap_file": "09-Chater-I.docx",
-      "chap_pages": 16,
+      "chap_pages": 14,
       "sections": [
         [
           "1.1 ทำความรู้จัก React Native และ Expo",
@@ -33,13 +33,13 @@
       ],
       "summary_page": 7,
       "quiz_page": 9,
-      "ref_page": 16
+      "ref_page": 14
     },
     "2": {
       "plan_file": "10-Plan-II.docx",
       "plan_pages": 2,
       "chap_file": "11-Chater-II.docx",
-      "chap_pages": 15,
+      "chap_pages": 13,
       "sections": [
         [
           "2.1 การเขียนและประกาศสไตล์ใน React Native",
@@ -51,7 +51,7 @@
         ],
         [
           "2.3 ทิศทางการวางแกนด้วย flexDirection และ flex",
-          2
+          3
         ],
         [
           "2.4 การจัดกึ่งกลางและการจัดเรียงด้วย justifyContent และ alignItems",
@@ -66,15 +66,15 @@
           5
         ]
       ],
-      "summary_page": 6,
+      "summary_page": 7,
       "quiz_page": 8,
-      "ref_page": 15
+      "ref_page": 12
     },
     "3": {
       "plan_file": "12-Plan-III.docx",
       "plan_pages": 3,
       "chap_file": "13-Chater-III.docx",
-      "chap_pages": 21,
+      "chap_pages": 16,
       "sections": [
         [
           "3.1 คอมโพเนนต์แสดงผลรูปภาพ Image (Local และ Network Assets)",
@@ -101,15 +101,15 @@
           7
         ]
       ],
-      "summary_page": 10,
+      "summary_page": 11,
       "quiz_page": 12,
-      "ref_page": 21
+      "ref_page": 16
     },
     "4": {
       "plan_file": "14-Plan-IV.docx",
       "plan_pages": 3,
       "chap_file": "15-Chater-IV.docx",
-      "chap_pages": 22,
+      "chap_pages": 19,
       "sections": [
         [
           "4.1 แนวคิดของสถานะ (State) ใน React Native และการใช้งาน useState Hook",
@@ -121,7 +121,7 @@
         ],
         [
           "4.3 การทำแบบฟอร์มด้วย Controlled Components ผ่าน TextInput",
-          2
+          3
         ],
         [
           "4.4 การแบ่งปันข้อมูลย้อนกลับด้วยหลักการ Lifting State Up",
@@ -133,7 +133,7 @@
         ],
         [
           "4.6 การตรวจสอบความถูกต้องของฟอร์ม (Form Validation) และการแจ้งเตือนข้อผิดพลาด (Error Feedback)",
-          8
+          9
         ],
         [
           "4.7 โค้ดตัวอย่างการประกอบฟอร์มลงทะเบียนพร้อมระบบตรวจสอบแบบเรียลไทม์",
@@ -141,14 +141,14 @@
         ]
       ],
       "summary_page": 13,
-      "quiz_page": 14,
-      "ref_page": 22
+      "quiz_page": 15,
+      "ref_page": 19
     },
     "5": {
       "plan_file": "16-Plan-V.docx",
       "plan_pages": 3,
       "chap_file": "17-Chater-V.docx",
-      "chap_pages": 16,
+      "chap_pages": 13,
       "sections": [
         [
           "5.1 ปัญหาประสิทธิภาพของ ScrollView กับข้อมูลขนาดใหญ่",
@@ -172,22 +172,22 @@
         ],
         [
           "5.6 ฟีเจอร์ Pull-to-Refresh และ Infinite Scroll (onEndReached)",
-          5
+          6
         ],
         [
           "5.7 การจัดกลุ่มข้อมูลด้วย SectionList",
           6
         ]
       ],
-      "summary_page": 7,
+      "summary_page": 8,
       "quiz_page": 9,
-      "ref_page": 15
+      "ref_page": 13
     },
     "6": {
       "plan_file": "18-Plan-VI.docx",
       "plan_pages": 3,
       "chap_file": "19-Chater-VI.docx",
-      "chap_pages": 15,
+      "chap_pages": 12,
       "sections": [
         [
           "6.1 แนวคิดการจัดเส้นทางแบบอิงโครงสร้างไฟล์ (File-based Routing)",
@@ -216,7 +216,7 @@
       ],
       "summary_page": 6,
       "quiz_page": 8,
-      "ref_page": 15
+      "ref_page": 12
     },
     "7": {
       "plan_file": "20-Plan-VII.docx",
@@ -234,7 +234,7 @@
         ],
         [
           "7.3 การใช้งานระบบเวกเตอร์ไอคอนด้วย @expo/vector-icons",
-          4
+          5
         ],
         [
           "7.4 การจัดการรูปภาพประสิทธิภาพสูงด้วย expo-image",
@@ -242,14 +242,14 @@
         ],
         [
           "7.5 การใช้งาน Blurhash Placeholder และ Transition",
-          6
+          7
         ],
         [
           "7.6 การรองรับโหมดมืด (Dark Mode / Theme Support) ด้วย useColorScheme",
           8
         ]
       ],
-      "summary_page": 9,
+      "summary_page": 10,
       "quiz_page": 11,
       "ref_page": 15
     },
@@ -257,7 +257,7 @@
       "plan_file": "22-Plan-VIII.docx",
       "plan_pages": 3,
       "chap_file": "23-Chater-VIII.docx",
-      "chap_pages": 16,
+      "chap_pages": 15,
       "sections": [
         [
           "8.1 ความเข้าใจและการติดตั้ง AsyncStorage",
@@ -273,11 +273,11 @@
         ],
         [
           "8.4 การดึงข้อมูลจาก API ด้วย Fetch (HTTP GET)",
-          3
+          4
         ],
         [
           "8.5 การส่งข้อมูลขึ้นเซิร์ฟเวอร์ด้วย Fetch (HTTP POST)",
-          4
+          5
         ],
         [
           "8.6 ระบบจัดการสถานะ Loading และการดักจับข้อผิดพลาด (Error Handling)",
@@ -289,14 +289,14 @@
         ]
       ],
       "summary_page": 9,
-      "quiz_page": 10,
+      "quiz_page": 11,
       "ref_page": 15
     },
     "9": {
       "plan_file": "24-Plan-IX.docx",
       "plan_pages": 3,
       "chap_file": "25-Chater-IX.docx",
-      "chap_pages": 15,
+      "chap_pages": 14,
       "sections": [
         [
           "9.1 ระบบสิทธิ์การเข้าถึงอุปกรณ์ (Runtime Permissions)",
@@ -328,14 +328,14 @@
         ]
       ],
       "summary_page": 8,
-      "quiz_page": 9,
-      "ref_page": 13
+      "quiz_page": 10,
+      "ref_page": 14
     },
     "10": {
       "plan_file": "26-Plan-X.docx",
       "plan_pages": 3,
       "chap_file": "27-Chater-X.docx",
-      "chap_pages": 13,
+      "chap_pages": 12,
       "sections": [
         [
           "10.1 สถาปัตยกรรม BaaS และคลาวด์ดาต้าเบสของ Supabase",
@@ -368,13 +368,13 @@
       ],
       "summary_page": 6,
       "quiz_page": 8,
-      "ref_page": 13
+      "ref_page": 12
     },
     "11": {
       "plan_file": "28-Plan-XI.docx",
       "plan_pages": 3,
       "chap_file": "29-Chater-XI.docx",
-      "chap_pages": 16,
+      "chap_pages": 15,
       "sections": [
         [
           "11.1 กลไกการจัดการสิทธิ์กล้องถ่ายรูปและคลังภาพ",
@@ -406,8 +406,8 @@
         ]
       ],
       "summary_page": 9,
-      "quiz_page": 10,
-      "ref_page": 14
+      "quiz_page": 11,
+      "ref_page": 15
     },
     "12": {
       "plan_file": "30-Plan-XII.docx",
@@ -440,7 +440,7 @@
           5
         ]
       ],
-      "summary_page": 6,
+      "summary_page": 7,
       "quiz_page": 8,
       "ref_page": 12
     },
@@ -448,7 +448,7 @@
       "plan_file": "32-Plan-XIII.docx",
       "plan_pages": 3,
       "chap_file": "33-Chater-XIII.docx",
-      "chap_pages": 14,
+      "chap_pages": 13,
       "sections": [
         [
           "13.1 เทคนิคการตรวจสอบและแก้ไขข้อผิดพลาดใน Expo SDK 54 (Debugging)",
@@ -481,7 +481,7 @@
       ],
       "summary_page": 7,
       "quiz_page": 9,
-      "ref_page": 14
+      "ref_page": 13
     }
   },
   "tables": [
@@ -500,7 +500,7 @@
     {
       "num": "3.1",
       "title": "การเปรียบเทียบคุณสมบัติระหว่าง View และ ScrollView",
-      "rel_page": 4,
+      "rel_page": 5,
       "ch_num": 3
     },
     {
@@ -512,13 +512,13 @@
     {
       "num": "11.1",
       "title": "สรุปเปรียบเทียบระบบจัดเก็บไฟล์ทั้ง 3 รูปแบบ",
-      "rel_page": 8,
+      "rel_page": 9,
       "ch_num": 11
     }
   ],
   "figures_rel_pages": {
     "1": 4,
-    "2": 2,
+    "2": 3,
     "3": 7,
     "4": 2,
     "5": 1,
@@ -537,35 +537,35 @@
   "exact_merged": {
     "plan_start": {
       "1": 1,
-      "2": 19,
-      "3": 37,
-      "4": 63,
-      "5": 89,
-      "6": 109,
-      "7": 129,
-      "8": 149,
-      "9": 169,
-      "10": 187,
-      "11": 205,
-      "12": 223,
-      "13": 239
+      "2": 17,
+      "3": 33,
+      "4": 53,
+      "5": 77,
+      "6": 95,
+      "7": 111,
+      "8": 131,
+      "9": 151,
+      "10": 169,
+      "11": 185,
+      "12": 205,
+      "13": 221
     },
     "chap_start": {
       "1": 3,
-      "2": 21,
-      "3": 41,
-      "4": 67,
-      "5": 93,
-      "6": 113,
-      "7": 133,
-      "8": 153,
-      "9": 173,
-      "10": 191,
-      "11": 209,
-      "12": 227,
-      "13": 243
+      "2": 19,
+      "3": 37,
+      "4": 57,
+      "5": 81,
+      "6": 99,
+      "7": 115,
+      "8": 135,
+      "9": 155,
+      "10": 173,
+      "11": 189,
+      "12": 209,
+      "13": 225
     },
-    "bib_start": 257,
-    "app_start": 261
+    "bib_start": 239,
+    "app_start": 243
   }
 }

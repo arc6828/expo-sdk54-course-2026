@@ -94,7 +94,7 @@ try:
                             fig_pg = pg
                 elif txt in ("สรุปท้ายบทเรียน", "สรุป"):
                     ch_info["summary_page"] = pg
-                elif txt == "แบบฝึกหัดท้ายบทเรียน":
+                elif txt in ("แบบฝึกหัด", "แบบฝึกหัดท้ายบทเรียน"):
                     ch_info["quiz_page"] = pg
                 elif txt == "เอกสารอ้างอิง":
                     ch_info["ref_page"] = pg

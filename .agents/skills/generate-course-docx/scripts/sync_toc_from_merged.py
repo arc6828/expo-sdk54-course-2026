@@ -77,7 +77,7 @@ try:
                             fig_rel = rel_pg
                     elif txt in ("สรุปท้ายบทเรียน", "สรุป"):
                         ch_info["summary_page"] = rel_pg
-                    elif txt == "แบบฝึกหัดท้ายบทเรียน":
+                    elif txt in ("แบบฝึกหัด", "แบบฝึกหัดท้ายบทเรียน"):
                         ch_info["quiz_page"] = rel_pg
                     elif txt == "เอกสารอ้างอิง":
                         ch_info["ref_page"] = rel_pg

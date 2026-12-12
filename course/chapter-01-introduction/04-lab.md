@@ -68,103 +68,12 @@ npm run reset-project
 
 ---
 
-### ขั้นตอนที่ 4 การเขียนโค้ดปรับปรุงหน้าแรก (app/index.tsx)
-เปิดไฟล์ `app/index.tsx` ในโปรแกรม VS Code แล้วแทนที่ซอร์สโค้ดเดิมด้วยคอมโพเนนต์หน้าจอต้อนรับตามโครงสร้างโค้ดต่อไปนี้
-
-```tsx
-import { StyleSheet, Text, View } from 'react-native';
-
-export default function WelcomeScreen() {
-  return (
-    <View style={styles.container}>
-      {/* ส่วนหัวแสดงไอคอนหรือรูปจำลองด้วยอิโมจิ */}
-      <Text style={styles.emoji}>🚀</Text>
-      
-      {/* หัวข้อหลัก */}
-      <Text style={styles.title}>ยินดีต้อนรับเข้าสู่ชั้นเรียน Mobile App</Text>
-      <Text style={styles.subtitle}>React Native Expo (SDK 54)</Text>
-
-      {/* การ์ดข้อมูลผู้เรียน */}
-      <View style={styles.card}>
-        <Text style={styles.cardLabel}>ผู้พัฒนาแอปพลิเคชัน:</Text>
-        <Text style={styles.cardName}>สมชาย ยอดรักดี (นายทะเบียน)</Text>
-        <Text style={styles.cardId}>รหัสนักศึกษา: 66-12345-6789</Text>
-      </View>
-
-      {/* แถบสถานะระบบ */}
-      <View style={styles.statusBadge}>
-        <Text style={styles.statusText}>● Status: Running on Expo Go</Text>
-      </View>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#0f172a', // สีพื้นหลังเทาดำ Slate เข้ม
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  emoji: {
-    fontSize: 64,
-    marginBottom: 16,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#38bdf8', // สีฟ้านีออนโดดเด่นสว่างตา
-    textAlign: 'center',
-    marginBottom: 4,
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#94a3b8', // สีเทาอ่อน สบายตา
-    textAlign: 'center',
-    marginBottom: 32,
-  },
-  card: {
-    backgroundColor: '#1e293b', // พื้นหลังการ์ดสีเทา Slate
-    borderRadius: 16,
-    padding: 20,
-    width: '100%',
-    maxWidth: 320,
-    borderWidth: 1,
-    borderColor: '#334155', // เส้นขอบสี Slate จาง ๆ
-    alignItems: 'flex-start',
-    marginBottom: 24,
-  },
-  cardLabel: {
-    fontSize: 12,
-    color: '#64748b',
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 6,
-  },
-  cardName: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#f8fafc',
-    marginBottom: 4,
-  },
-  cardId: {
-    fontSize: 14,
-    color: '#94a3b8',
-  },
-  statusBadge: {
-    backgroundColor: '#064e3b', // พื้นหลังสีเขียวเข้ม
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 20,
-  },
-  statusText: {
-    color: '#34d399', // ข้อความสีเขียวพาสเทล
-    fontSize: 12,
-    fontWeight: '600',
-  },
-});
-```
+### ขั้นตอนที่ 4 แนวทางการเขียนโค้ดปรับปรุงหน้าแรกในไฟล์ `app/index.tsx`
+เปิดไฟล์ `app/index.tsx` ในโปรแกรม VS Code แล้วพัฒนาฟังก์ชันคอมโพเนนต์ชื่อ `WelcomeScreen` ด้วยตนเองตามแนวทางและคำใบ้ต่อไปนี้
+1) นำเข้าคอมโพเนนต์พื้นฐาน `StyleSheet`, `Text` และ `View` จากไลบรารี `react-native`
+2) สร้างคอนเทนเนอร์หลักด้วย `<View>` ที่กำหนดสไตล์ `flex` เท่ากับ `1` สีพื้นหลัง `#0f172a` และจัดกึ่งกลางทั้งแนวตั้งและแนวนอนด้วย `justifyContent` และ `alignItems` ค่า `'center'`
+3) ภายในคอนเทนเนอร์หลัก ให้วาง `<Text>` แสดงสัญลักษณ์อิโมจิและหัวข้อต้อนรับเข้าสู่รายวิชา ถัดลงมาสร้างกล่องการ์ดข้อมูลผู้เรียนด้วย `<View>` พื้นหลังสี `#1e293b` ขอบมน `borderRadius` เท่ากับ `16` สำหรับแสดงชื่อนามสกุลและรหัสนักศึกษา และส่วนล่างสุดสร้างป้ายสถานะการทำงานด้วย `<View>` พื้นหลังสีเขียวเข้ม `#064e3b` แสดงข้อความสถานะการรันบน Expo Go
+4) แยกนิยามชุดคำสั่งตกแต่งทั้งหมดไว้ด้านล่างของไฟล์ผ่านเมธอด `StyleSheet.create` เพื่อให้โครงสร้างโค้ดเป็นระเบียบและอ่านง่าย
 
 ---
 

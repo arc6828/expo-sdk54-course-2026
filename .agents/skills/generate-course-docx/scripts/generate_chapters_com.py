@@ -16,6 +16,7 @@ from common_docx import (
     clean_thai_prose_segment,
     collapse_empty_paragraphs,
     configure_section_book_layout,
+    ensure_normal_style_sarabun,
 )
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -62,6 +63,7 @@ def generate_chapter_docx(word, ch_num):
     dst_path = os.path.join(OUT_DIR, dst_name)
 
     doc = word.Documents.Open(src_path, ReadOnly=True)
+    ensure_normal_style_sarabun(doc)
 
     # Clear template body down to 1 working paragraph so all styles are explicit on 'Normal'
     doc.Content.Text = ""
@@ -347,9 +349,9 @@ def generate_chapter_docx(word, ch_num):
             # H1 headings in Quiz / Lab
             if stripped.startswith("# "):
                 if is_quiz:
-                    # Page break right before แบบฝึกหัดท้ายบทเรียน (18pt Bold Flush-Left)
+                    # Page break right before แบบฝึกหัด (18pt Bold Flush-Left)
                     write_para(
-                        "แบบฝึกหัดท้ายบทเรียน",
+                        "แบบฝึกหัด",
                         font_size=18,
                         bold=True,
                         align=WD_ALIGN_LEFT,
@@ -365,7 +367,7 @@ def generate_chapter_docx(word, ch_num):
                     lab_title = re.sub(r"\s*\(Lab\)\s*$", "", lab_title).strip()
                     write_para(
                         f"ปฏิบัติการท้ายบทเรียน เรื่อง {lab_title}",
-                        font_size=18,
+                        font_size=16,
                         bold=True,
                         align=WD_ALIGN_LEFT,
                         first_indent_pt=0,
@@ -410,8 +412,8 @@ def generate_chapter_docx(word, ch_num):
                     i += 1
                     continue
 
-                if "สรุปท้ายบทเรียน" in h2_txt:
-                    h2_txt = "สรุปท้ายบทเรียน"
+                if "สรุปท้ายบทเรียน" in h2_txt or h2_txt == "สรุป":
+                    h2_txt = "สรุป"
                 elif "แหล่งข้อมูลอ้างอิง" in h2_txt:
                     h2_txt = "เอกสารอ้างอิง"
                     is_ref = True
@@ -716,6 +718,7 @@ if __name__ == "__main__":
     try:
         word.Visible = False
         word.DisplayAlerts = 0
+        word.ScreenUpdating = False
     except Exception:
         pass
     try:

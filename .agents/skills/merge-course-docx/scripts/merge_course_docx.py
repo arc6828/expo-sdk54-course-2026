@@ -70,6 +70,8 @@ def configure_section(sec, mode, restart_at=None):
     if mode != "cover":
         ps.TopMargin = 108.0
         ps.BottomMargin = 72.0
+    ps.HeaderDistance = 72.0  # Header from Top = 1.0 inch (72 pt)
+    ps.FooterDistance = 36.0
     ps.MirrorMargins = -1
     ps.LeftMargin = 108.0   # Inside margin (1.5 in)
     ps.RightMargin = 72.0   # Outside margin (1.0 in)
@@ -183,6 +185,15 @@ def merge_course_files(src_dir, out_docx, out_pdf, out_clean_docx=None, out_clea
         # Open the first file (01-CoverOut.docx) as the base document
         first_num, first_path = files[0]
         master_doc = word.Documents.Open(first_path, ReadOnly=True)
+        try:
+            st_norm = master_doc.Styles("Normal")
+            st_norm.Font.Name = "TH SarabunPSK"
+            st_norm.Font.NameBi = "TH SarabunPSK"
+            st_norm.Font.NameOther = "TH SarabunPSK"
+            st_norm.Font.Size = 16
+            st_norm.Font.SizeBi = 16
+        except Exception:
+            pass
         configure_section(master_doc.Sections(1), *mode_for_file(first_num))
         section_records = [(first_num, os.path.basename(first_path), *mode_for_file(first_num))]
 

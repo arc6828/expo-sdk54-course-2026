@@ -37,59 +37,17 @@
 npx expo install expo-location react-native-maps expo-sensors
 ```
 
-### ขั้นตอนที่ 2 ตั้งค่าข้อความขอสิทธิ์ในไฟล์ `app.json`
+### ขั้นตอนที่ 2 แนวทางการตั้งค่าข้อความขอสิทธิ์ในไฟล์ `app.json`
+เปิดไฟล์ `app.json` และเพิ่มการลงทะเบียนปลั๊กอิน `"expo-location"` ภายในอาร์เรย์ `"plugins"` ของออบเจกต์ `"expo"` โดยส่งออบเจกต์ตัวเลือกกำหนดคีย์ `"locationWhenInUsePermission"` เพื่อระบุข้อความอธิบายเหตุผลการขอเข้าถึงพิกัดดาวเทียมขณะใช้งานแอปพลิเคชัน
 
-1) เปิดไฟล์ `app.json` และเพิ่มการตั้งค่าปลั๊กอิน `expo-location` เพื่อระบุข้อความอธิบายเหตุผลการขอเข้าถึงตำแหน่งขณะใช้งานแอปพลิเคชัน
+### ขั้นตอนที่ 3 แนวทางการจัดการกรณีถูกปฏิเสธสิทธิ์และการอ่านพิกัดเริ่มต้น
+1) นำเข้าโมดูล `Location` จาก `expo-location` และโมดูล `Linking` จาก `expo-linking`
+2) เรียกขอสิทธิ์ด้วย `Location.requestForegroundPermissionsAsync()` หากสถานะที่ได้รับไม่ใช่ `'granted'` ให้แสดงหน้าจอแจ้งเตือนพร้อมปุ่มกดที่ผูกกับคำสั่ง `Linking.openSettings()` เพื่อให้ผู้ใช้เปิดหน้าตั้งค่าระบบปฏิบัติการได้ทันที
+3) เมื่อได้รับสิทธิ์แล้วให้อ่านพิกัดปัจจุบันด้วย `Location.getCurrentPositionAsync({})` แล้วนำค่าละติจูดและลองจิจูดส่งต่อเข้าเมธอด `Location.reverseGeocodeAsync()` เพื่อดึงชื่อถนน อำเภอ และจังหวัดมาแสดงผลบนแถบข้อมูลส่วนบน
 
-```json
-{
-  "expo": {
-    "plugins": [
-      [
-        "expo-location",
-        {
-          "locationWhenInUsePermission": "เราจำเป็นต้องเข้าถึงพิกัด GPS เพื่อแสดงจุดสีน้ำเงินบนแผนที่ของคุณ"
-        }
-      ]
-    ]
-  }
-}
-```
-
-### ขั้นตอนที่ 3 ออกแบบปุ่มลัดเปิดหน้าการตั้งค่าเมื่อถูกปฏิเสธสิทธิ์
-
-1) นำเข้าโมดูล `expo-linking` และสร้างปุ่มกดสำหรับเรียกคำสั่ง `Linking.openSettings()` เพื่อให้ผู้ใช้สามารถสลับไปเปิดสิทธิ์ตำแหน่งในเมนูตั้งค่าของระบบปฏิบัติการได้สะดวก
-
-```tsx
-import * as Linking from 'expo-linking';
-
-// ปุ่มกดนำทางข้ามระบบ Sandbox
-<TouchableOpacity 
-  style={styles.settingsButton} 
-  onPress={() => Linking.openSettings()}
->
-  <Text style={styles.buttonText}>เปิดตั้งค่าสิทธิ์บนระบบเครื่อง</Text>
-</TouchableOpacity>
-```
-
-### ขั้นตอนที่ 4 เชื่อมโยง Accelerometer เข้ากับ MapView ผ่านตัวแปรอ้างอิง Ref
-
-1) สร้างตัวแปรอ้างอิง `mapRef` ด้วย `useRef` ผูกเข้ากับคอมโพเนนต์ `<MapView>`
-2) ตรวจสอบค่าความเร่งจากเซนเซอร์เมื่อเกินเกณฑ์ที่กำหนดเพื่อสั่งเลื่อนกล้องแผนที่กลับมายังพิกัดปัจจุบันด้วยเมธอด `animateToRegion` ในระยะเวลา 1,000 มิลลิวินาที
-
-```tsx
-const mapRef = React.useRef<MapView | null>(null);
-
-// หากแรงเหวี่ยงเซนเซอร์เขย่าเกินพิกัด ให้เลื่อนศูนย์กลางกลับมา
-if (Math.abs(x) > 1.8 || Math.abs(y) > 1.8) {
-  mapRef.current?.animateToRegion({
-    latitude: currentCoords.latitude,
-    longitude: currentCoords.longitude,
-    latitudeDelta: 0.01,
-    longitudeDelta: 0.01,
-  }, 1000); // ดีดกล้องสไลด์นุ่มนวลในเวลา 1 วินาที
-}
-```
+### ขั้นตอนที่ 4 แนวทางการเชื่อมโยง Accelerometer เข้ากับ MapView
+1) สร้างตัวแปรอ้างอิง `mapRef` ด้วย `useRef<MapView | null>(null)` ผูกเข้ากับพร็อพส์ `ref` ของคอมโพเนนต์ `<MapView>` และวาง `<Marker>` ระบุพิกัดปัจจุบันไว้ภายในแผนที่
+2) ลงทะเบียนรับข้อมูลเซนเซอร์ผ่าน `Accelerometer.addListener()` ภายใน `useEffect` โดยตรวจสอบเมื่อค่าสัมบูรณ์ `Math.abs(x)` หรือ `Math.abs(y)` มีค่าเกิน `1.8` ให้สั่งเลื่อนกล้องแผนที่กลับมายังพิกัดปัจจุบันด้วยคำสั่ง `mapRef.current?.animateToRegion(...)` เป็นเวลา `1000` มิลลิวินาที และคืนค่าฟังก์ชันที่เรียก `subscription.remove()` ในส่วน Cleanup ของ `useEffect` เสมอ
 
 ---
 

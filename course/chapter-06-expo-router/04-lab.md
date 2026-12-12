@@ -14,16 +14,7 @@
 ---
 
 ## 2) โจทย์และข้อกำหนดปฏิบัติการ
-ผู้เรียนต้องจัดวางโครงสร้างไฟล์ระบบนำทางของแอปพลิเคชันภายใต้โฟลเดอร์หลัก `app/` ดังแผนผังต่อไปนี้
-
-```text
-โครงสร้างโฟลเดอร์ของปฏิบัติการ
-app/
-├── _layout.tsx                     => เลย์เอาต์ Stack ควบคุมหลัก
-├── index.tsx                       => หน้าหลักรวมการ์ดเมืองท่องเที่ยว (Home List Screen)
-└── destination/
-    └── [id].tsx                    => หน้ารายละเอียดท่องเที่ยวเจาะลึกเฉพาะเมือง (Dynamic details)
-```
+ผู้เรียนต้องจัดวางโครงสร้างไฟล์ระบบนำทางของแอปพลิเคชันภายใต้โฟลเดอร์หลัก `app/` จำนวน 3 ไฟล์ ได้แก่ ไฟล์ `app/_layout.tsx` สำหรับทำหน้าที่เป็นเลย์เอาต์ควบคุม Stack หลัก ไฟล์ `app/index.tsx` สำหรับเป็นหน้าหลักแสดงรายการการ์ดเมืองท่องเที่ยว และไฟล์เส้นทางไดนามิก `app/destination/[id].tsx` สำหรับแสดงหน้ารายละเอียดเจาะลึกเฉพาะเมืองตามรหัสพารามิเตอร์
 
 รายละเอียดและเงื่อนไขการพัฒนาระบบนำทางแบ่งออกเป็น 3 ส่วนหลักตามข้อกำหนดต่อไปนี้
 
@@ -37,169 +28,24 @@ app/
 
 ## 3) ขั้นตอนการลงมือปฏิบัติ
 
-### ขั้นตอนที่ 1 ตั้งค่าเลย์เอาต์นำทาง Stack หลักในไฟล์ `app/_layout.tsx`
-1) สร้างหรือแก้ไขไฟล์ `app/_layout.tsx` เพื่อกำหนดโครงสร้างการนำทางหลักในรูปแบบหน้าจอซ้อนทับ (`Stack`)
-2) กำหนดค่าสีพื้นหลังและสีตัวอักษรของแถบส่วนหัวผ่านพร็อพส์ `screenOptions` เพื่อให้ทุกหน้าจอในสแต็คมีธีมสีสอดคล้องกัน ดังโค้ดต่อไปนี้
-
-```tsx
-import { Stack } from 'expo-router';
-
-export default function RootLayout() {
-  return (
-    <Stack
-      screenOptions={{
-        headerStyle: {
-          backgroundColor: '#0f172a', // ธีมหัวข้อสีเข้ม
-        },
-        headerTintColor: '#38bdf8',   // ปุ่มกด Back สีฟ้านีออน
-        headerTitleStyle: {
-          fontWeight: 'bold',
-          color: '#ffffff',           // ตัวหนังสือสีขาว
-        },
-        contentStyle: {
-          backgroundColor: '#0f172a', // คุมสีพื้นหลังหน้าจอทั้งหมดใน Stack
-        }
-      }}
-    >
-      {/* หน้าแรกจะแสดงหัวข้อ "แหล่งท่องเที่ยวทั่วโลก" */}
-      <Stack.Screen 
-        name="index" 
-        options={{ title: 'แหล่งท่องเที่ยวทั่วโลก' }} 
-      />
-      {/* ส่วนหน้าไดนามิกจะตั้งค่า title แบบยืดหยุ่นในไฟล์ตัวเอง */}
-      <Stack.Screen 
-        name="destination/[id]" 
-        options={{ title: 'กำลังโหลดข้อมูลเมือง...' }} 
-      />
-    </Stack>
-  );
-}
-```
+### ขั้นตอนที่ 1 แนวทางการตั้งค่าเลย์เอาต์นำทาง Stack ในไฟล์ `app/_layout.tsx`
+1) นำเข้าคอมโพเนนต์ `Stack` จากไลบรารี `expo-router` และส่งออกฟังก์ชันคอมโพเนนต์ `RootLayout`
+2) กำหนดพร็อพส์ `screenOptions` บน `<Stack>` เพื่อควบคุมธีมส่วนหัวของทุกหน้าจอร่วมกัน โดยตั้งค่า `headerStyle` ให้มีสีพื้นหลัง `#0f172a` ตั้งค่า `headerTintColor` เป็น `#38bdf8` และตั้งค่า `contentStyle` ให้พื้นหลังหน้าจอเป็นสี `#0f172a`
+3) ภายใน `<Stack>` ให้ประกาศ `<Stack.Screen name="index" />` โดยกำหนด `options` ให้แสดงชื่อหัวเรื่องของหน้าแรก และประกาศ `<Stack.Screen name="destination/[id]" />` สำหรับรองรับหน้าจอย่อยแบบไดนามิก
 
 ---
 
-### ขั้นตอนที่ 2 สร้างหน้าจอรายการเมืองท่องเที่ยวและส่งตัวแปรไดนามิกในไฟล์ `app/index.tsx`
-1) เปิดไฟล์ `app/index.tsx` แล้วนำเข้าออบเจกต์ `router` จากไลบรารี `expo-router` สำหรับสั่งเปลี่ยนหน้าจอเมื่อเกิดเหตุการณ์กดสัมผัส
-2) สร้างรายการการ์ดเมืองท่องเที่ยวด้วย `FlatList` และผูกคำสั่ง `router.push()` เพื่อส่งรหัสเมืองและชื่อเมืองไปยังเส้นทางปลายทาง ดังโค้ดต่อไปนี้
-
-```tsx
-import { View, Text, FlatList, Pressable, Image, StyleSheet } from 'react-native';
-import { router } from 'expo-router';
-
-// ชุดข้อมูลจำลองจุดท่องเที่ยว
-const DESTINATIONS = [
-  { id: '1', name: 'โตเกียว (Tokyo)', country: 'ประเทศญี่ปุ่น', image: 'https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?w=300' },
-  { id: '2', name: 'ปารีส (Paris)', country: 'ประเทศฝรั่งเศส', image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=300' },
-  { id: '3', name: 'นิวยอร์ก (New York)', country: 'สหรัฐอเมริกา', image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=300' },
-];
-
-export default function HomeList() {
-  return (
-    <View style={styles.container}>
-      <FlatList
-        data={DESTINATIONS}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <Pressable
-            // สั่งนำทางแบบ Push ส่งค่า ID ไปที่ Path และพ่วงชื่อเมืองเป็น Query String
-            onPress={() => router.push(`/destination/${item.id}?cityName=${item.name}`)}
-            style={({ pressed }) => [
-              styles.card,
-              { opacity: pressed ? 0.95 : 1 }
-            ]}
-          >
-            <Image source={{ uri: item.image }} style={styles.image} />
-            <View style={styles.info}>
-              <Text style={styles.title}>{item.name}</Text>
-              <Text style={styles.subtitle}>{item.country}</Text>
-            </View>
-          </Pressable>
-        )}
-        contentContainerStyle={styles.list}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  // รายละเอียดการจัดสไตล์คาร์ดจะรวมอยู่ในโค้ดเฉลยเต็ม
-});
-```
+### ขั้นตอนที่ 2 แนวทางการสร้างรายการเมืองและส่งพารามิเตอร์ในไฟล์ `app/index.tsx`
+1) นำเข้าออบเจกต์ `router` จากไลบรารี `expo-router` และสร้างอาร์เรย์ข้อมูลจำลองของเมืองท่องเที่ยวอย่างน้อย 3 เมือง โดยแต่ละออบเจกต์เก็บค่า `id`, `name`, `country` และลิงก์รูปภาพ `image`
+2) นำอาร์เรย์ข้อมูลไปแสดงผลด้วยคอมโพเนนต์ `<FlatList>` โดยเรนเดอร์แต่ละแถวเป็นการ์ด `<Pressable>` ที่แสดงรูปภาพตัวอย่าง ชื่อเมือง และชื่อประเทศ
+3) ผูกเหตุการณ์ `onPress` ของการ์ดแต่ละใบเข้ากับคำสั่ง `router.push()` โดยส่งเส้นทางไดนามิกที่แนบรหัส `id` ในพาธควบคู่กับพารามิเตอร์ `cityName` ในรูปแบบ Query String เช่น `/destination/1` พร้อมพ่วงค่าชื่อเมือง
 
 ---
 
-### ขั้นตอนที่ 3 รับค่าพารามิเตอร์และแสดงรายละเอียดเฉพาะเมืองในไฟล์ `app/destination/[id].tsx`
-1) สร้างไฟล์เส้นทางไดนามิก `app/destination/[id].tsx` เพื่อทำหน้าที่รับข้อมูลเมืองท่องเที่ยวแต่ละรายการตามรหัสที่ส่งมา
-2) เรียกใช้ `useLocalSearchParams` เพื่ออ่านค่าพารามิเตอร์และอัปเดตหัวเรื่องของหน้าจอผ่าน `<Stack.Screen>` พร้อมสร้างปุ่มย้อนกลับด้วยคำสั่ง `router.back()` ดังโค้ดต่อไปนี้
-
-```tsx
-import { useLocalSearchParams, router, Stack } from 'expo-router';
-import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
-
-// คำบรรยายข้อมูลท่องเที่ยวจำลองแยกตาม ID
-const DESTINATION_DETAILS: Record<string, { desc: string; rating: string; cover: string }> = {
-  '1': { 
-    desc: 'โตเกียว เมืองหลวงของญี่ปุ่น ผสมผสานความทันสมัยจากตึกระฟ้าและวัฒนธรรมโบราณจากวัดและศาลเจ้าได้อย่างลงตัว มีแหล่งช้อปปิ้งและอาหารเลิศรสรอคุณอยู่', 
-    rating: '⭐ 4.9 / 5',
-    cover: 'https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?w=500'
-  },
-  '2': { 
-    desc: 'ปารีส เมืองหลวงแห่งแฟชั่นและศิลปะของฝรั่งเศส เต็มไปด้วยสถาปัตยกรรมสุดคลาสสิก หอไอเฟล พิพิธภัณฑ์ลูฟร์ และบรรยากาศสุดโรแมนติกริมแม่น้ำแซน', 
-    rating: '⭐ 4.8 / 5',
-    cover: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500'
-  },
-  '3': { 
-    desc: 'นิวยอร์ก นครที่ไม่เคยหลับใหลของสหรัฐฯ แหล่งรวมความบันเทิงระดับโลก ไทม์สแควร์ เซ็นทรัลพาร์ก โรงละครบรอดเวย์ และความหลากหลายทางวัฒนธรรม', 
-    rating: '⭐ 4.7 / 5',
-    cover: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500'
-  },
-};
-
-export default function DestinationDetail() {
-  // ดักรับพารามิเตอร์ ID และตัวแปร Query String
-  const { id, cityName } = useLocalSearchParams<{ id: string; cityName?: string }>();
-  
-  const detail = DESTINATION_DETAILS[id];
-
-  if (!detail) {
-    return (
-      <View style={styles.centerContainer}>
-        <Text style={styles.errorText}>ไม่พบข้อมูลเมืองท่องเที่ยวนี้</Text>
-      </View>
-    );
-  }
-
-  return (
-    <View style={styles.container}>
-      {/* ตั้งค่า Title บาร์ด้านบนตามชื่อเมืองที่รับมาแบบเรียลไทม์ */}
-      <Stack.Screen options={{ title: cityName || 'รายละเอียดเมือง' }} />
-
-      <Image source={{ uri: detail.cover }} style={styles.coverImage} />
-      
-      <View style={styles.content}>
-        <Text style={styles.title}>{cityName}</Text>
-        <Text style={styles.rating}>{detail.rating} คะแนนยอดนิยม</Text>
-        <Text style={styles.desc}>{detail.desc}</Text>
-
-        {/* ปุ่มกดย้อนกลับหน้าแรกจัดด้วย Pressable */}
-        <Pressable 
-          onPress={() => router.back()} 
-          style={({ pressed }) => [
-            styles.backButton,
-            pressed ? styles.backButtonPressed : null
-          ]}
-        >
-          <Text style={styles.backButtonText}>ย้อนกลับหน้าหลัก</Text>
-        </Pressable>
-      </View>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  // การจัดระยะสเปซจะแสดงในส่วนของเฉลยสมบูรณ์
-});
-```
+### ขั้นตอนที่ 3 แนวทางการรับพารามิเตอร์และแสดงรายละเอียดในไฟล์ `app/destination/[id].tsx`
+1) สร้างโฟลเดอร์ย่อยและไฟล์ตามเส้นทาง `app/destination/[id].tsx` จากนั้นนำเข้า `useLocalSearchParams`, `router` และ `Stack` จากไลบรารี `expo-router`
+2) ดึงค่ารหัส `id` และชื่อเมือง `cityName` ที่ส่งมาจากหน้าหลักด้วยคำสั่ง `useLocalSearchParams<{ id: string; cityName?: string }>()` แล้วนำรหัส `id` ไปค้นหาข้อมูลคำบรรยาย คะแนนความนิยม และภาพปกของเมืองนั้นจากออบเจกต์ข้อมูลจำลอง พร้อมจัดการหน้าจอแจ้งเตือนกรณีไม่พบรหัสเมืองที่ระบุ
+3) วางคอมโพเนนต์ `<Stack.Screen options={{ title: cityName }} />` ไว้ภายในโครงสร้าง JSX เพื่อเปลี่ยนข้อความหัวเรื่องบนแถบนำทางด้านบนตามชื่อเมืองแบบไดนามิก และสร้างปุ่ม `<Pressable>` ด้านล่างคำบรรยายที่เรียกใช้เมธอด `router.back()` เพื่อพากลับไปยังหน้าหลัก
 
 ---
 

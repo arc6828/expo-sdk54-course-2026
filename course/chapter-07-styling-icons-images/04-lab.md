@@ -39,39 +39,14 @@ npx expo install expo-font expo-splash-screen expo-image
 
 2) จัดเตรียมไฟล์แบบอักษร `Prompt-Regular.ttf` และ `Prompt-Bold.ttf` นำไปบันทึกไว้ในไดเรกทอรี `assets/fonts/` ของโครงการให้พร้อมสำหรับการอ้างอิง
 
-### ขั้นตอนที่ 2 โครงสร้างนำเข้าโมดูลและเริ่มหน่วงเวลา Splash Screen
+### ขั้นตอนที่ 2 แนวทางการโหลดแบบอักษรและการควบคุม Splash Screen
+1) นำเข้า `useFonts` จาก `expo-font` โมดูล `SplashScreen` จาก `expo-splash-screen` คอมโพเนนต์ `Image` จาก `expo-image` ชุดไอคอนจาก `@expo/vector-icons` และฟังก์ชัน `useColorScheme` จาก `react-native`
+2) เรียกคำสั่ง `SplashScreen.preventAutoHideAsync()` ไว้ที่ระดับบนสุดของไฟล์นอกฟังก์ชันคอมโพเนนต์ จากนั้นภายในคอมโพเนนต์ให้โหลดไฟล์ฟอนต์ทั้ง 2 น้ำหนักผ่าน `useFonts` และใช้ `useEffect` ตรวจสอบเมื่อ `fontsLoaded` เป็นจริงหรือเกิด `error` เพื่อสั่ง `SplashScreen.hideAsync()` โดยหากฟอนต์ยังโหลดไม่เสร็จให้คืนค่า `null` ชั่วคราว
 
-1) นำเข้าโมดูลที่จำเป็นทั้งหมดในไฟล์หน้าจอหลัก และเรียกใช้คำสั่งระงับการซ่อนหน้าจอเริ่มต้นอัตโนมัติไว้ที่ระดับบนสุดของไฟล์ก่อนนิยามคอมโพเนนต์
-
-```tsx
-import { useEffect } from 'react';
-import { View, Text, StyleSheet, useColorScheme, Pressable } from 'react-native';
-import { useFonts } from 'expo-font';
-import * as SplashScreen from 'expo-splash-screen';
-import { Image } from 'expo-image';
-import { Feather } from '@expo/vector-icons';
-
-// ตรึงหน้ารูปภาพโลโก้ไว้ก่อนรอข้อมูลแบบอักษรเสร็จสิ้น
-SplashScreen.preventAutoHideAsync();
-```
-
-### ขั้นตอนที่ 3 ออกแบบป้ายสถานะออนไลน์วางซ้อนทับบนรูปโปรไฟล์
-
-1) สร้างคอนเทนเนอร์ห่อหุ้มรูปภาพโปรไฟล์โดยกำหนดพิกัดเป็น `relative` และวางคอมโพเนนต์จุดสถานะออนไลน์ไว้ภายในโดยกำหนดพิกัดเป็น `absolute` เพื่อตรึงตำแหน่งไว้ที่มุมขวาล่างของกรอบรูปทรงกลม
-
-```tsx
-// กล่องครอบรูปวงกลมมีพิกัดเป็น relative
-<View style={styles.avatarWrapper}>
-  <Image
-    source="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"
-    placeholder={{ blurhash: 'LKN]~^%hS$of9G-pB%-;U_RPn%s:' }}
-    style={styles.avatar}
-    transition={500}
-  />
-  {/* จุดวงกลมออนไลน์วางปักหมุดไว้ที่มุมขวาล่าง */}
-  <View style={styles.onlineBadge} />
-</View>
-```
+### ขั้นตอนที่ 3 แนวทางการจัดวางป้ายสถานะซ้อนทับและการสลับโทนสีอัตโนมัติ
+1) อ่านโทนสีของระบบปฏิบัติการด้วย `useColorScheme()` เพื่อสร้างออบเจกต์ชุดสี `theme` ที่สลับค่าระหว่างโหมดสว่างและโหมดมืดตามรหัสสีที่โจทย์กำหนด แล้วนำไปผูกกับสไตล์พื้นหลังหน้าจอ พื้นหลังการ์ด และสีตัวอักษร
+2) สร้างกรอบห่อหุ้มรูปโปรไฟล์ด้วย `<View>` ที่กำหนดสไตล์ `position` เป็น `'relative'` ภายในวางคอมโพเนนต์ `<Image>` จาก `expo-image` โดยระบุพร็อพส์ `placeholder` แบบ Blurhash และ `transition={500}` จากนั้นวาง `<View>` สำหรับจุดวงกลมสีเขียวไว้ในกรอบเดียวกันโดยกำหนด `position` เป็น `'absolute'` พร้อมระบุค่า `bottom` และ `right` เพื่อตรึงตำแหน่งไว้ที่มุมขวาล่างของรูปโปรไฟล์อย่างแม่นยำ
+3) สร้างแถวปุ่มคำสั่งด่วนทั้ง 3 ปุ่มด้านล่างข้อมูลโปรไฟล์ โดยเรียกใช้ไอคอนจาก `@expo/vector-icons` ปรับสีไอคอนให้สอดคล้องกับโทนสีปัจจุบันของแอปพลิเคชัน
 
 ---
 

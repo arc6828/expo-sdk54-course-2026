@@ -14,6 +14,7 @@ from common_docx import (
     WD_YELLOW,
     collapse_empty_paragraphs,
     configure_section_book_layout,
+    ensure_normal_style_sarabun,
 )
 
 sys.stdout.reconfigure(encoding="utf-8")
@@ -131,6 +132,7 @@ try:
     # 1. Generate 05-Table.docx (widen page number column so 3-digit numbers never wrap)
     # ==========================================
     doc05 = word.Documents.Open(os.path.join(FORM_DIR, "05-Table.doc"), ReadOnly=True)
+    ensure_normal_style_sarabun(doc05)
     doc05.Content.Text = ""
     configure_section_book_layout(doc05.Sections(1), mode="front")
 
@@ -185,21 +187,21 @@ try:
         c1 = tbl05.Cell(r_idx, 1).Range
         c1.End -= 1
         c1.Text = t_num
-        set_font(c1, size=16, bold=False, highlight=True)
         c1.Paragraphs(1).Style = doc05.Styles("Normal")
         c1.Paragraphs(1).Alignment = WD_ALIGN_CENTER
         c1.Paragraphs(1).FirstLineIndent = 0
+        set_font(c1, size=16, bold=False, highlight=True)
 
         c2 = tbl05.Cell(r_idx, 2).Range
         c2.End -= 1
         c2.Text = f"{t_title}\t"
-        set_font(c2, size=16, bold=False, highlight=False)
         p2 = c2.Paragraphs(1)
         p2.Style = doc05.Styles("Normal")
         p2.Alignment = WD_ALIGN_LEFT
         p2.FirstLineIndent = 0
         p2.TabStops.ClearAll()
         p2.TabStops.Add(Position=314.0, Alignment=2, Leader=1)
+        set_font(c2, size=16, bold=False, highlight=False)
         f_rng = tbl05.Cell(r_idx, 2).Range
         if f_rng.Find.Execute(FindText=t_title):
             f_rng.HighlightColorIndex = WD_YELLOW
@@ -207,10 +209,10 @@ try:
         c3 = tbl05.Cell(r_idx, 3).Range
         c3.End -= 1
         c3.Text = str(t_pg)
-        set_font(c3, size=16, bold=False, highlight=True)
         c3.Paragraphs(1).Style = doc05.Styles("Normal")
         c3.Paragraphs(1).Alignment = WD_ALIGN_RIGHT
         c3.Paragraphs(1).FirstLineIndent = 0
+        set_font(c3, size=16, bold=False, highlight=True)
 
     collapse_empty_paragraphs(doc05)
     doc05.Repaginate()
@@ -223,6 +225,7 @@ try:
     # 2. Generate 06-Figure.docx (widen page number column to 48pt so 3-digit numbers never wrap!)
     # ==========================================
     doc06 = word.Documents.Open(os.path.join(FORM_DIR, "06-Figure.doc"), ReadOnly=True)
+    ensure_normal_style_sarabun(doc06)
     doc06.Content.Text = ""
     configure_section_book_layout(doc06.Sections(1), mode="front")
 
@@ -276,21 +279,21 @@ try:
         c1 = tbl06.Cell(r_idx, 1).Range
         c1.End -= 1
         c1.Text = f_num
-        set_font(c1, size=16, bold=False, highlight=True)
         c1.Paragraphs(1).Style = doc06.Styles("Normal")
         c1.Paragraphs(1).Alignment = WD_ALIGN_CENTER
         c1.Paragraphs(1).FirstLineIndent = 0
+        set_font(c1, size=16, bold=False, highlight=True)
 
         c2 = tbl06.Cell(r_idx, 2).Range
         c2.End -= 1
         c2.Text = f"{f_title}\t"
-        set_font(c2, size=16, bold=False, highlight=False)
         p2 = c2.Paragraphs(1)
         p2.Style = doc06.Styles("Normal")
         p2.Alignment = WD_ALIGN_LEFT
         p2.FirstLineIndent = 0
         p2.TabStops.ClearAll()
         p2.TabStops.Add(Position=314.0, Alignment=2, Leader=1)
+        set_font(c2, size=16, bold=False, highlight=False)
         f_rng = tbl06.Cell(r_idx, 2).Range
         if f_rng.Find.Execute(FindText=f_title):
             f_rng.HighlightColorIndex = WD_YELLOW
@@ -298,10 +301,10 @@ try:
         c3 = tbl06.Cell(r_idx, 3).Range
         c3.End -= 1
         c3.Text = str(f_pg)
-        set_font(c3, size=16, bold=False, highlight=True)
         c3.Paragraphs(1).Style = doc06.Styles("Normal")
         c3.Paragraphs(1).Alignment = WD_ALIGN_RIGHT
         c3.Paragraphs(1).FirstLineIndent = 0
+        set_font(c3, size=16, bold=False, highlight=True)
 
     collapse_empty_paragraphs(doc06)
     doc06.Repaginate()
@@ -337,6 +340,7 @@ try:
         )
 
         doc04 = word.Documents.Open(os.path.join(FORM_DIR, "04-Content.doc"), ReadOnly=True)
+        ensure_normal_style_sarabun(doc04)
         doc04.Content.Text = ""
         configure_section_book_layout(doc04.Sections(1), mode="front")
 
@@ -383,7 +387,6 @@ try:
             c1 = tbl.Cell(r_idx, 1).Range
             c1.End -= 1
             c1.Text = f"{pre}{hl_txt}\t"
-            set_font(c1, size=16, bold=False, highlight=False)
             p1 = c1.Paragraphs(1)
             p1.Style = doc04.Styles("Normal")
             p1.KeepWithNext = 0
@@ -393,6 +396,7 @@ try:
             p1.Alignment = WD_ALIGN_LEFT
             p1.TabStops.ClearAll()
             p1.TabStops.Add(Position=356.0, Alignment=2, Leader=1)
+            set_font(c1, size=16, bold=False, highlight=False)
 
             if hl_txt:
                 f_rng = tbl.Cell(r_idx, 1).Range
@@ -402,13 +406,13 @@ try:
             c2 = tbl.Cell(r_idx, 2).Range
             c2.End -= 1
             c2.Text = str(pg_str)
-            set_font(c2, size=16, bold=False, highlight=hl_pg)
             p2 = c2.Paragraphs(1)
             p2.Style = doc04.Styles("Normal")
             p2.KeepWithNext = 0
             p2.PageBreakBefore = 0
             p2.Alignment = WD_ALIGN_RIGHT
             p2.FirstLineIndent = 0
+            set_font(c2, size=16, bold=False, highlight=hl_pg)
 
         rem = list(all_items)
         page_idx = 0

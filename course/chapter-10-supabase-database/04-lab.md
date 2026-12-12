@@ -15,16 +15,7 @@
 
 ## 2) โจทย์และข้อกำหนดปฏิบัติการ
 
-ผู้เรียนต้องจัดสร้างโครงสร้างไฟล์ของโครงการให้ครบถ้วนตามแผนผังต่อไปนี้
-
-```text
-โครงสร้างไฟล์ปฏิบัติการ:
-├── .env                              => บรรจุคีย์โครงการ EXPO_PUBLIC_SUPABASE_URL และ EXPO_PUBLIC_SUPABASE_ANON_KEY
-├── lib/
-│   └── supabase.ts                   => สร้าง Supabase Client
-└── app/
-    └── index.tsx                     => หน้าจอหลักควบคุมการทำงานของแอป Wishlist (CRUD Interface)
-```
+ผู้เรียนต้องจัดสร้างโครงสร้างไฟล์ของโครงการประกอบด้วย 3 ส่วนหลัก ได้แก่ ไฟล์ `.env` ที่รากของโครงการสำหรับเก็บตัวแปร `EXPO_PUBLIC_SUPABASE_URL` และ `EXPO_PUBLIC_SUPABASE_ANON_KEY` ไฟล์ `lib/supabase.ts` สำหรับสร้างและส่งออกอินสแตนซ์เชื่อมต่อ Supabase Client และไฟล์ `app/index.tsx` สำหรับพัฒนาส่วนติดต่อผู้ใช้และคำสั่งจัดการข้อมูลสินค้าโปรดครบทั้ง 4 กระบวนการ (CRUD)
 
 ### โครงสร้างตารางฐานข้อมูลบน Supabase
 
@@ -49,50 +40,17 @@
 npm install @supabase/supabase-js react-native-url-polyfill
 ```
 
-2) สร้างไฟล์ `.env` ไว้ที่โฟลเดอร์รากของโครงการแล้วระบุค่า URL และ Anon Key ที่คัดลอกมาจากแผงควบคุมของ Supabase
+2) สร้างไฟล์ `.env` ไว้ที่โฟลเดอร์รากของโครงการแล้วกำหนดค่าตัวแปรสภาพแวดล้อม `EXPO_PUBLIC_SUPABASE_URL` และ `EXPO_PUBLIC_SUPABASE_ANON_KEY` โดยนำค่า Project URL และรหัส Anon Key จากแผงควบคุมของโครงการบน Supabase มาใส่ให้ถูกต้อง
 
-```text
-EXPO_PUBLIC_SUPABASE_URL=https://your-supabase-url.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key-here
-```
+### ขั้นตอนที่ 2 แนวทางการตั้งค่าโมดูลไคลเอนต์ใน `lib/supabase.ts`
+สร้างไฟล์ `lib/supabase.ts` โดยนำเข้า `'react-native-url-polyfill/auto'` ไว้ที่บรรทัดแรกสุดของไฟล์ จากนั้นนำเข้าฟังก์ชัน `createClient` จาก `@supabase/supabase-js` อ่านค่าตัวแปรสภาพแวดล้อมทั้งสองรายการจาก `process.env` แล้วส่งออกตัวแปร `supabase` ที่สร้างจาก `createClient` เพื่อให้หน้าจออื่นนำเข้าไปเรียกใช้งานได้สะดวก
 
-### ขั้นตอนที่ 2 ตั้งค่าโมดูลไคลเอนต์ใน `lib/supabase.ts`
-
-สร้างไฟล์ `lib/supabase.ts` เพื่อประกาศอินสแตนซ์เชื่อมต่อและส่งออกไปเรียกใช้งานร่วมกันในไฟล์หน้าจอหลัก
-
-```typescript
-import 'react-native-url-polyfill/auto';
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL || '';
-const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '';
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
-```
-
-### ขั้นตอนที่ 3 พัฒนากระบวนการจัดการข้อมูลเชื่อมโยง Supabase
-
-เขียนฟังก์ชันอะซิงโครนัสสำหรับรองรับเหตุการณ์ดึงข้อมูลและเพิ่มข้อมูลใหม่ภายในหน้าจอหลักของแอปพลิเคชัน
-
-```typescript
-// ดึงข้อมูล Select
-const fetchItems = async () => {
-  const { data, error } = await supabase
-    .from('wishlist')
-    .select('*')
-    .order('created_at', { ascending: false });
-  if (!error) setWishlist(data || []);
-};
-
-// เขียนบันทึก Insert
-const handleAddItem = async () => {
-  const { data, error } = await supabase
-    .from('wishlist')
-    .insert([{ title, price: parseFloat(price), is_favorite: false }])
-    .select();
-  if (!error) setWishlist([data[0], ...wishlist]);
-};
-```
+### ขั้นตอนที่ 3 แนวทางการพัฒนากระบวนการจัดการข้อมูลเชื่อมโยง Supabase
+ภายในไฟล์ `app/index.tsx` ให้พัฒนาฟังก์ชันอะซิงโครนัสทั้ง 4 กระบวนการตามคำใบ้ต่อไปนี้
+1) การดึงข้อมูลเริ่มต้น เรียก `supabase.from('wishlist').select('*').order('created_at', { ascending: false })` เมื่อไม่มีข้อผิดพลาดให้นำ `data` มาบันทึกลงในสถานะรายการเพื่อแสดงผลผ่าน `<FlatList>`
+2) การเพิ่มรายการใหม่ แปลงค่าราคาจากข้อความเป็นตัวเลขด้วย `parseFloat()` แล้วเรียก `.insert([{ title, price, is_favorite: false }]).select()` เพื่อให้ฐานข้อมูลคืนค่าแถวที่เพิ่งสร้างกลับมาสำหรับนำไปแทรกไว้ลำดับแรกของสถานะรายการบนหน้าจอ
+3) การสลับสถานะรายการโปรด เรียก `.update({ is_favorite: !currentStatus }).eq('id', itemId)` เพื่อสลับค่าบูลีนเฉพาะแถวที่ตรงกับรหัสสินค้า
+4) การลบรายการ เรียก `.delete().eq('id', itemId)` หลังจากผู้ใช้ยืนยันผ่าน `Alert.alert` แล้วใช้เมธอด `.filter()` คัดรายการที่ถูกลบออกจากสถานะบนหน้าจอทันที
 
 ---
 

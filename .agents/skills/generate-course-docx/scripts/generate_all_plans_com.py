@@ -98,11 +98,21 @@ def parse_lesson_plan(ch_dir):
     return topics, objectives, methods, materials, measurements, evaluations
 
 
-def set_cell_text(tbl, row_idx, text, prefix="", align_thai=False):
+def set_cell_text(tbl, row_idx, text, prefix="", align_thai=False, first_indent_pt=45.0):
     cell = tbl.Cell(row_idx, 1)
+    try:
+        cell.Range.ListFormat.RemoveNumbers()
+    except Exception:
+        pass
     rng = cell.Range
     rng.End = rng.End - 1
     rng.Text = prefix + text
+
+    p1 = cell.Range.Paragraphs(1)
+    p1.LeftIndent = 0
+    p1.RightIndent = 0
+    if first_indent_pt is not None:
+        p1.FirstLineIndent = first_indent_pt
 
     full_rng = cell.Range
     full_rng.End = full_rng.End - 1
@@ -127,7 +137,7 @@ def set_cell_text(tbl, row_idx, text, prefix="", align_thai=False):
     fill_rng.HighlightColorIndex = WD_YELLOW
 
     if align_thai:
-        cell.Range.Paragraphs(1).Alignment = WD_ALIGN_THAI_JUSTIFY
+        p1.Alignment = WD_ALIGN_THAI_JUSTIFY
 
 
 word = win32com.client.Dispatch("Word.Application")
@@ -228,7 +238,7 @@ try:
             for _ in range(diff_eva):
                 tbl2.Rows.Add(tbl2.Rows(11))
         for i, ev_txt in enumerate(evaluations):
-            set_cell_text(tbl2, 8 + i, ev_txt, prefix=f"2.{i+1}) ", align_thai=True)
+            set_cell_text(tbl2, 8 + i, ev_txt, prefix=f"2.{i+1}) ", align_thai=True, first_indent_pt=58.5)
 
         # 1. การวัดผล: template has 4 rows (3..6)
         diff_mea = len(measurements) - 4
@@ -239,7 +249,7 @@ try:
             for _ in range(diff_mea):
                 tbl2.Rows.Add(tbl2.Rows(6))
         for i, ms_txt in enumerate(measurements):
-            set_cell_text(tbl2, 3 + i, ms_txt, prefix=f"1.{i+1}) ", align_thai=True)
+            set_cell_text(tbl2, 3 + i, ms_txt, prefix=f"1.{i+1}) ", align_thai=True, first_indent_pt=58.5)
 
         # Collapse consecutive empty paragraphs outside tables & remove trailing empty lines
         collapse_empty_paragraphs(doc)
